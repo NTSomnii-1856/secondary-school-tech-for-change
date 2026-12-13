@@ -5,7 +5,7 @@
     "title": "Year 7 Arduino and invention",
     "route": "Arduino Uno and C++ in Tinkercad Circuits, with 3D design in Tinkercad.",
     "next": "Open a kit for the steps, code notebook, challenge and individual demonstration. The original lesson guides keep their earlier numbers.",
-    "intro": "Four projects teach Arduino C++ in Tinkercad Circuits. Students then design a screen with AI and build a physical solution for a community partner."
+    "intro": "Four projects teach Arduino C++ in Tinkercad Circuits. All years take part in Create. Code. Change. with Canva Code, then investigate a community need for the April Tech for Change science fair."
   },
   "weeks": [
     {
@@ -130,40 +130,40 @@
     },
     {
       "week": 13,
-      "title": "Is the path clear? · Choose a doorway",
-      "learn": "A limit is where a rule changes. Our model uses 15 cm.",
-      "make": "Choose a greenhouse, model hive stand or school library. Slide a box towards your doorway. Mark 15 cm from the sensor. Keep the first sketch. Leave real names and school data out of prompts.",
-      "evidence": "Show who uses the path and when the box gets in their way.",
+      "title": "Create. Code. Change. · Find a need",
+      "learn": "A Sustainable Development Goal (SDG) is a change people around the world are working towards.",
+      "make": "Pick one UN goal. Ask someone what gets in their way. Sketch the moment your app could help. Keep the first sketch. Leave real names and school data out of prompts.",
+      "evidence": "Name the user, the difficulty and what should change.",
       "codes": "ICT1 ICT3 ICT4 ICT6 ICT8",
       "status": "Project plan",
       "link": "../../kits/#7-sprint"
     },
     {
       "week": 14,
-      "title": "Is the path clear? · Make the display",
-      "learn": "A missing reading means the sensor has no answer.",
-      "make": "Open AI partner. Adapt the prompt to your doorway. Try a near box, a far box and no reading. Keep both versions and identify which part was generated.",
-      "evidence": "The screen has three different messages.",
+      "title": "Create. Code. Change. · Choose an idea",
+      "learn": "Five quick sketches help you see different ways to solve the same problem.",
+      "make": "Draw five ideas. Make one wild. Pick three. Say one strength and one drawback of each, then choose. Keep the alternatives and explain why one fits the user best.",
+      "evidence": "Show the action a user will take and the result they should see.",
       "codes": "ICT1 ICT3 ICT4 ICT6 ICT8",
       "status": "Project plan",
       "link": "../../kits/#7-sprint"
     },
     {
       "week": 15,
-      "title": "Is the path clear? · Find the change",
-      "learn": "A boundary test checks the number on each side of a limit and the limit itself.",
-      "make": "Try 14, 15 and 16 cm. After 16, remove the reading. Try a case the first design missed and compare it with your own rule.",
-      "evidence": "14 and 15 show Wait. 16 shows Path clear. A blank replaces that message with Check sensor.",
+      "title": "Create. Code. Change. · Build and improve",
+      "learn": "A prototype lets someone try the important part of your idea.",
+      "make": "In Canva, select Code. Describe your idea. Let a partner try it without hints. Fix one problem and repeat the test. Try a case the first design missed and compare it with your own rule.",
+      "evidence": "Use invented data. Keep the first attempt and the improved version.",
       "codes": "ICT1 ICT3 ICT4 ICT6 ICT8",
       "status": "Project plan",
       "link": "../../kits/#7-sprint"
     },
     {
       "week": 16,
-      "title": "Is the path clear? · Hand over the rule",
-      "learn": "A motion sensor can notice a visitor. A distance sensor checks the path.",
-      "make": "Ask a partner to try the screen without hints. Give the April team your drawing and hardest test.",
-      "evidence": "Your partner can explain why a visitor arriving does not prove that the path is clear. Individual check · Close AI. Move the model limit to 12 cm. Show what should happen at 11, 12 and 13 cm and with no reading.",
+      "title": "Create. Code. Change. · Show your entry",
+      "learn": "The app is only part of the story. Your choices matter too.",
+      "make": "Demo the app in class. Show your sketches, the test and your change. Give your teacher the project pack with an app preview.",
+      "evidence": "Each person explains one decision with AI closed. Ask your teacher before sharing. Individual check · With 32 made and 32 served, what should appear? Explain what a blank box changes.",
       "codes": "ICT1 ICT3 ICT4 ICT6 ICT8",
       "status": "Project plan",
       "link": "../../kits/#7-sprint"
@@ -584,12 +584,12 @@
     [
       13,
       16,
-      "December–January · vibe coding"
+      "December–January · Create. Code. Change. · Canva Code competition"
     ],
     [
       17,
       28,
-      "February–April · Tech for Change community project"
+      "February–April · Tech for Change science fair competition"
     ],
     [
       29,
@@ -669,7 +669,7 @@
   "notes": [
     "These 36 teaching weeks assume two 40-minute periods each week. Use the first to model one skill and the second to build and check it. Adjust for holidays.",
     "Keep the established lesson numbers as resource labels. Start at the first unmastered skill. A kit on the site does not establish that it has been taught.",
-    "Start with a human design. Use approved AI to suggest an overlooked test. During the vibe coding block AI can create a screen. Ask every student to explain and adapt their own rule without AI.",
+    "Start with a human design. Use approved AI to suggest an overlooked test. For Create. Code. Change. use Canva Code with invented data and one UN goal. January is our internal review. Staff check external entry instructions. Ask every student to explain and adapt their own rule without AI.",
     "Use a prototype made from card to check dimensions before printing a part. Observe actual making separately from circuit simulation.",
     "Keep earlier ICT work as evidence where appropriate. Check any remaining gaps explicitly, including representation, networks, search and sort, linked records, and writing functions.",
     "Classroom simulations use invented data. Ask permission before sharing. Leave real money to adults at a school-approved event."
