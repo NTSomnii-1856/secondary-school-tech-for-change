@@ -136,9 +136,177 @@ function engineering(path){
 }
 
 
+// All decisions affect only this fictional fair. No external files or accounts.
+const fairDesk = {
+  record: -1,
+  reported: false,
+  access: ['', '', '', ''],
+  check: false,
+  backup: -1,
+  preview: false,
+  restored: false
+};
+const fairChoices = [
+  ['Read a second forward', 'It says Hall A too. Both forwards came from the same message. Find a separate source.'],
+  ['Ask the organiser in person', 'The organiser checks today’s booking. The robot show is in Hall B at 14:30.'],
+  ['Read yesterday’s poster', 'It says Hall B, but the booking could have changed since then. Check today’s record.']
+];
+const fairVersions = [['09:00','B','14:00'],['10:00','B','14:30'],['11:00','A','14:30']];
+function cyberActivity(k,step) {
+ const s=fairDesk;
+ const action=(id,text,active=null)=>`<button type="button" data-cyber="${id}"${active===null?'':' aria-pressed="'+active+'"'}>${esc(text)}</button>`;
+ const note=(msg,ok=false)=>`<p class="cy-reply${ok?' cy-ok':''}">${esc(msg)}</p>`;
+ let content='';
+ if(step===0){
+   content=`<p class="cy-event">Robot show · New message<br><strong>“Send everyone to Hall A now.”</strong></p>
+   <div class="cy-actions">${fairChoices.map(([name],i)=>action('source'+i,name,s.record===i)).join('')}</div>
+   <div role="status">${s.record<0?'':note(fairChoices[s.record][1],s.record===1)}</div>
+   ${s.record===1?`<p>What would you tell your teacher? Say it aloud, then compare.</p>
+   ${action('report','Compare my report',s.reported)}
+   <div role="status">${s.reported?note('“The message says Hall A. The organiser checked the booking and confirmed Hall B at 14:30. Can you correct the notice?”',true):''}</div>`:''}`;
+ }
+ if(step===1) {
+   const roles=['Visitor','Pupil team'],files=['Timetable','Helper contacts'],names=['No access','View','Edit'];
+   const expected=['1','0','2','0'];
+   const issue=s.access.findIndex((v,i)=>v!==expected[i]);
+   let msg='';
+   if(s.check){
+     const n=s.access.indexOf('');
+     if(n>=0) msg=note('Choose access for '+roles[Math.floor(n/2)].toLowerCase()+' · '+files[n%2].toLowerCase()+'.');
+     else if(issue===-1)msg=note('A visitor can read the time. The team can correct it. Both are locked out of the private file. The office keeps its own access.',true);
+     else if(issue%2===1)msg=note(roles[Math.floor(issue/2)]+' can see the helper contacts. Which job needs those details?');
+     else if(issue===0)msg=note(s.access[0]==='0'?'The visitor cannot see when the show starts.':'The visitor could change the room for everyone. What do visitors need?');
+     else msg=note('A pupil editor cannot correct the room. Which permission would let them update it?');
+   }
+   content=`<p class="cy-event">The office already has access to both files.</p>
+   ${roles.map((role,r)=>`<fieldset><legend>${role}</legend>${files.map((file,f)=>{
+     const n=2*r+f;
+     return `<label><span>${file}</span><select data-desk="${n}" aria-label="${role} · ${file}"><option value="">Choose</option>${names.map((txt,m)=>`<option value="${m}" ${s.access[n]===String(m)?'selected':''}>${txt}</option>`).join('')}</select></label>`
+   }).join('')}</fieldset>`).join('')}
+   ${action('check','Check both roles')}<div role="status">${msg}</div>`;
+ }
+ if(step===2) {
+   const chosen=fairVersions[s.backup];
+   content=`<p class="cy-event">Robot show · Saved copies</p><div class="cy-actions">${fairVersions.map(([stamp,room,time],i)=>action('backup'+i,stamp+' copy   ·   Hall '+room+' at '+time,s.backup===i)).join('')}</div>
+   <div role="status">${!chosen?'':chosen[1]!=='B'?note('Right time, wrong room. A recent copy can still carry a mistake.'):chosen[2]!=='14:30'?note('Right room. This copy would send people half an hour early.'):note('Both details match. Check what visitors can open before you restore it.',true)}</div>
+   ${s.backup===1?`${action('preview','Preview as a visitor',s.preview)}
+   ${s.preview?`<div class="cy-event"><strong>Hall B · Robot show · 14:30</strong><br>Timetable · View only<br>Helper contacts · No access</div>${action('restore',s.restored?'Copy restored':'Restore this copy',s.restored)}`:''}
+   <div role="status">${s.restored?note('The timetable is back. Visitors can read Hall B at 14:30. They cannot edit the time or see contacts. What would you do if no copy matched?',true):''}</div>`:''}`;
+ }
+ return `<div class="cy-desk" data-incident="${step}"><p class="label">School fair simulation · ${step+1} of 3</p>${content}</div>`;
+}
+main.addEventListener('change',e=>{
+ const t=e.target.closest('.cy-desk [data-desk]');if(!t)return;
+ fairDesk.access[Number(t.dataset.desk)]=t.value;
+ fairDesk.check=false;
+ t.closest('.cy-desk').querySelector('[role=status]').replaceChildren();
+});
+main.addEventListener('click',e=>{
+ const b=e.target.closest('.cy-desk [data-cyber]');if(!b)return;
+ const id=b.dataset.cyber,box=b.closest('.cy-desk'),n=Number(box.dataset.incident);
+ const s=fairDesk;
+ if(id.startsWith('source')){s.record=Number(id.slice(-1));s.reported=false}
+ else if(id==='report')s.reported=!s.reported;
+ else if(id==='check')s.check=true;
+ else if(id.startsWith('backup')){s.backup=Number(id.slice(-1));s.preview=false;s.restored=false}
+ else if(id==='preview'){s.preview=!s.preview}
+ else if(id==='restore')s.restored=true;
+ const host=box.parentElement;
+ box.outerHTML=cyberActivity(null,n);
+ const next=host.querySelector(`[data-cyber="${id}"]`);
+ next?.focus({preventScroll:true});
+});
+
+const bank=window.library.literacy;
+const ideas=window.library.theory;
+const ksYear=n=>['7','8','9'].includes(String(n))?String(n):'7';
+const ksTabs=(key,y,n='')=>`<nav class="tabs ks-nav" aria-label="Choose a year">${[7,8,9].map(v=>href(key+'/'+v+n,'Year '+v,+y===v?'here':'')).join('')}</nav>`;
+function calendarRows(){
+ const starts=[1,4,5,7,10,13,17,29,37];
+ return starts.slice(0,-1).map((w,i)=>{
+    const end=starts[i+1]-1;
+    return `<tr><th>Week${w===end?'':'s'} ${w}${end>w?'–'+end:''}<small>${w===10?'November':w===13?'Dec – Jan':w===17?'Feb – Apr':w===29?'May – Jun':''}</small></th>${[6,7,8,9].map(y=>{
+       let obj=Object.entries(kits).find(([key,k])=>k.year===y&&parseInt(k.slot[2])===w);
+       if(!obj)return '';
+       let [key,k]=obj,span=starts.indexOf(Number(k.slot[2].split('–')[1])+1)-i;
+       return `<td rowspan="${span}">${href(key,k.title)}${k.id==='fair'?'<small>'+esc(fairData.standards[y].focus)+'</small>':''}</td>`
+    }).join('')}</tr>`
+ }).join('')
+}
+function miniContent(m){
+ return `<p>${esc(m.learn)}</p><p class="try-line">${esc(m.tryit)}</p>${fold('Check your idea',`<p>${esc(m.explain)}</p>`)}`;
+}
+function miniCard(k){
+ const m=ideas.find(t=>t.kit===screen&&t.step===step);
+ return m?`<aside class="ks-bite"><p class="label">Week ${m.week} · 3 minutes</p><h3>${esc(m.title)}</h3>${miniContent(m)}</aside>`:'';
+}
+function ideaIndex(path,week){
+ const y=ksYear(path),items=ideas.filter(t=>+y===t.year),m=items.find(t=>t.week===+week)||items[0];
+ return `${head('Computing & design  /  Year '+y,'How it works','Take three minutes during the build. Explain your idea to someone, then check it.')}${ksTabs('ideas',y)}
+ <div class="ks-index"><nav aria-label="Project concepts">${items.map(t=>href('ideas/'+y+'/'+t.week,'W'+t.week+' · '+t.title,t===m?'here':'')).join('')}</nav>
+ <section class="paper"><p class="label">Week ${m.week} · ${esc(kits[m.kit].title)}</p><h2>${esc(m.title)}</h2>${miniContent(m)}
+ <div class="links">${href(m.kit+'/stage-'+m.step,'Open project step','btn')}${href('lessons/'+y+'/'+m.week,'Lesson plan','link')}</div></section></div>
+ <div class="links"><a class="link" href="project-theory.pdf" download>All theory cards · PDF ↓</a>${href('literacy/'+y,'Year '+y+' AI literacy','link')}</div>`
+}
+function litLinks(k){
+ if(!bank[k.year])return '';
+ let i=k.id==='fair'?2:k.id==='sprint'||k.id==='show'?1:0;
+ if(k.id==='show')i=2;
+ const t=bank[k.year].tasks[i];
+ return `<div class="links">${href('literacy/'+k.year+'/'+t.week,'AI literacy · '+t.title,'link')}</div>`
+}
+function literacyPage(path,week){
+ const y=ksYear(path),g=bank[y],t=g.tasks.find(r=>r.week===+week)||g.tasks[0],p=t.practice;
+ const check=location.hash.endsWith('/check');
+ document.title='AI literacy · Year '+y+' · Tech for Change';
+ const dest='literacy/'+y+'/'+t.week;
+ return `${head('AI literacy  /  KS3','Question, check, decide',g.aim)}
+ <div class="bar">${ksTabs('literacy',y,'/'+t.week+(check?'/check':''))}<a class="link" href="ai-literacy.pdf" download>Cards and marking guide · PDF ↓</a></div>
+ <nav class="ks-select" aria-label="Assessment cases">${g.tasks.map((c,i)=>`<a href="#literacy/${y}/${c.week}${check?'/check':''}" class="y${y}" ${c.week===t.week?'aria-current="page"':''}><span class="label">Weeks ${c.practice.week} &amp; ${c.week}</span><b>${esc(c.title)}</b></a>`).join('')}</nav>
+ <nav class="tabs ks-nav" aria-label="Choose activity">${href(dest,'Week '+p.week+' · Practise',!check?'here':'')}${href(dest+'/check','Week '+t.week+' · Independent check',check?'here':'')}</nav>
+ ${check?`<div class="duo ks-case"><section class="paper"><p class="label">AI suggestion · Fictional example</p><h2>“${esc(t.claim)}”</h2>${pair('What actually happened',t.evidence)}</section>
+ <section class="task"><p class="label">Five minutes · AI closed</p><h2>${esc(t.task)}</h2>
+ <p>Point to the evidence. Explain what you would do and why. You can speak, sketch or demonstrate.</p>
+ ${fold('Now change one thing',`<p>${esc(t.solo)}</p>`)}</section></div>`:
+ `<div class="duo ks-case"><section class="paper"><p class="label">Learn · Year ${y}</p><h2>${esc(p.name)}</h2><p>${esc(p.learn)}</p></section>
+ <section class="task"><p class="label">Try it with a partner</p><h2>${esc(p.tryit)}</h2>${fold('Compare your thinking',`<p>${esc(p.explain)}</p>`)}
+ <div class="links">${href(dest+'/check','Try the independent case','btn')}</div></section></div>`}
+ <h2 class="gap">Year ${y} · How to assess</h2><p>Listen for three decisions. Record a level for each skill, separately from the team’s project. NE means you need another opportunity to see the skill. Keep records private.</p>
+ ${fold('Teacher prompts · '+t.title,pair('Before the task',t.teach)+pair('Evidence to listen for',t.look))}
+ <div class="grid3 ks-rubric">${g.rubric.map(r=>fold(r[0],r.slice(1).map((v,n)=>pair(['1 · With a model','2 · With a prompt','3 · Independently','4 · In a new situation'][n],v)).join(''))).join('')}</div>
+ <div class="links">${href('lessons/'+y+'/'+(check?t.week:p.week),'Teacher lesson plan','link')}${href(window.lessonList[y][(check?t.week:p.week)-1][0],'Return to the project','link')}${href('ideas/'+y,'Project theory','link')}</div>`
+}
+function teacherExtras(y,w){
+ const m=ideas.find(r=>r.year===y&&r.week===w),t=bank[y]?.tasks.find(r=>r.week===w||r.practice.week===w);
+ const prefix=y===9&&w>=10&&w<=12?`<a href="#9-cyber/stage-${w-10}">Open simulation</a> `:'';
+ return [prefix,m?href('ideas/'+y+'/'+w,'3 min · '+m.title):'',t?href('literacy/'+y+'/'+t.week+(w===t.week?'/check':''),'AI · '+(w===t.week?'5 min check':'Practise')):''].filter(Boolean).join('<br>')
+}
+const trial={more:false,width:9,run:false};
+function modelView(){
+ const examples=trial.more?[6,9.4,10]:[6,10],n=trial.width;
+ const dist=v=>Math.abs(Math.round(10*v)-Math.round(n*10));
+ const chosen=examples.reduce((a,b)=>dist(a)<=dist(b)?a:b);
+ const label=x=>x>=10?'Fit':'Check';
+ const result=label(chosen);
+ const x=v=>18+(v-6)*53;
+ return `<div class="model-lab"><p class="label">A label needs 10 cm × 10 cm</p><p>Every card is 11 cm high. Only the width changes. The model copies the answer from the nearest marked width.</p>
+ <svg role="img" aria-label="Known widths in centimetres ${examples.map(s=>s+' '+label(s)).join(', ')}. New width ${n}." viewBox="0 0 310 112">
+ <path d="M18 61 H286" stroke="#31584a" stroke-width="2"/>${[6,7,8,9,10,11].map(v=>`<path d="M${x(v)} 56v10" stroke="#31584a"/>`).join('')}
+ ${examples.map((v,i)=>`<g transform="translate(${x(v)} 61)"><circle r="6" fill="${label(v)==='Fit'?'#14604a':'#963932'}"/><path d="M0 -7V-19" stroke="#31584a"/><text x="${v===9.4?-5:v===10?5:0}" text-anchor="${v===9.4?'end':v===10?'start':'start'}" y="-25" font-size="12" font-weight="bold">${v} · ${label(v)}</text></g>`).join('')}
+ <path fill="#285491" d="M${x(n)} 66l-6 10h12Z"/><text fill="#23467c" x="${x(n)}" y="93" text-anchor="${n===11?'end':'middle'}" font-size="13" font-weight="bold">${n} cm</text></svg>
+ <label>New width in cm <select data-width>${[9,9.8,11,7].map(v=>`<option value="${v}" ${n===v?'selected':''}>${v}</option>`).join('')}</select></label>
+ <div class="links"><button type="button" class="btn" data-model="run">Predict the tray</button>
+ <button type="button" class="plain" data-model="training">${trial.more?'Remove':'Add'} 9.4 cm · Check</button></div>
+ <div role="status">${trial.run?`<p><b>Model · ${result}</b> (nearest width ${chosen} cm)<br><b>Template · ${label(n)}</b> (${n} cm is ${n<10?'below':'at least'} 10 cm)</p><p>${!trial.more?'Add 9.4 cm to the examples. Run the same width again.':n===9?'Try a new width of 9.8 cm. Is the prediction reliable yet?':'Which result should the art room trust? Show why.'}</p>`:'<p>Decide where you would put the card. Then run the model.</p>'}</div></div>`
+}
+function refreshModel(s){const a=main.querySelector('.model-lab');if(a){a.outerHTML=modelView();main.querySelector(s)?.focus({preventScroll:true})}}
+main.addEventListener('change',e=>{if(e.target.matches('[data-width]')){trial.width=Number(e.target.value);trial.run=false;refreshModel('[data-width]')}});
+main.addEventListener('click',e=>{let b=e.target.closest('[data-model]');if(!b)return;const id=b.dataset.model;if(id==='training')trial.more=!trial.more;trial.run=id==='run';refreshModel('[data-model="'+id+'"]')});
+
+
 function home(){
  return `<div class="intro">${head('Years 6 – 9  /  Design & computing','Project kits','Choose your year. Start with a problem, make something and see how it works for someone else.')}</div>
- <div class="years">${Object.entries(years).map(([y,v])=>`<a class="year y${y}" href="#${y}"><div class="artpad">${art(y)}</div><div class="yeartext"><p class="label">Year ${y}</p><h2>${esc(v[0])}</h2><p>${esc(v[1])}</p><strong>See all ${[7,8].includes(+y)?'seven':'five'} kits</strong></div></a>`).join('')}</div>
+ <div class="years">${Object.entries(years).map(([y,v])=>`<a class="year y${y}" href="#${y}"><div class="artpad">${art(y)}</div><div class="yeartext"><p class="label">Year ${y}</p><h2>${esc(v[0])}</h2><p>${esc(v[1])}</p><strong>See all ${[7,8].includes(+y)?'seven':+y===9?'six':'five'} kits</strong></div></a>`).join('')}</div>
  <section class="band"><div><p class="label">December + January</p><h2>Create. Code. Change.</h2><p>Years 6–9 · Canva Code competition. Pick one UN goal. Build an app that helps someone.</p></div><div class="quick">${[6,7,8,9].map(y=>href(y+'-sprint','Year '+y+' · Start')).join('')}</div></section>
  <div class="section-title"><h2>Tech for Change · April science fair</h2>${href('plan','See the whole year')}</div>
  <div class="grid2">${[6,7,8,9].map(y=>teaser(y+'-fair')).join('')}</div>`;
@@ -149,8 +317,8 @@ function teaser(key){
 }
 function route(y){
  const yr=years[y];
- return `${yearNav(y)}<div class="routehead y${y}"><div>${head('Year '+y+'  /  '+(['7','8'].includes(y)?'Seven':'Five')+' project kits',yr[0],yr[1])}${['7','8'].includes(y)?`<div class="links">${link(['Weekly lessons','../year-'+y+'/'])}${link(['Detailed curriculum','../year-'+y+'/curriculum-map/'])}</div>`:''}</div>${art(y)}</div>
- <div class="links">${href('lessons/'+y,'Year '+y+' lesson plans · PDF','link')}</div><div class="grid2">${Object.keys(kits).filter(key=>kits[key].year===+y).map(teaser).join('')}<aside class="paper"><p class="label">By the end of Year ${y}</p><h2>${esc(yr[3])}</h2><p>${esc(yr[2])}</p>${href('rubric','See how to show your learning','link')}</aside></div>`;
+ return `${yearNav(y)}<div class="routehead y${y}"><div>${head('Year '+y+'  /  '+(['7','8'].includes(y)?'Seven':+y===9?'Six':'Five')+' project kits',yr[0],yr[1])}${['7','8'].includes(y)?`<div class="links">${link(['Weekly lessons','../year-'+y+'/'])}${link(['Detailed curriculum','../year-'+y+'/curriculum-map/'])}</div>`:''}</div>${art(y)}</div>
+ <div class="links">${href('lessons/'+y,'Year '+y+' lesson plans · PDF','link')}${+y>=7?href('ideas/'+y,'Project theory','link')+href('literacy/'+y,'AI literacy & assessment','link'):''}</div><div class="grid2">${Object.keys(kits).filter(key=>kits[key].year===+y).map(teaser).join('')}<aside class="paper"><p class="label">By the end of Year ${y}</p><h2>${esc(yr[3])}</h2><p>${esc(yr[2])}</p>${href('rubric','See how to show your learning','link')}</aside></div>`;
 }
 function kitSetup(k){
  const src=(k.wires?'':'pico-')+k.id+'.svg';
@@ -165,14 +333,15 @@ function build(k){
  const a=k.steps[step];
  return `<div class="progress" aria-label="Build steps">${k.steps.map((s,i)=>button('step'+i, (i+1)+' · '+s[0],i===step?'here':'')).join('')}</div>
  <div class="duo"><section class="paper"><p class="label">Learn</p><h2>${esc(a[0])}</h2><p>${esc(a[1])}</p>
+ ${miniCard(k)}
  ${k.wires||k.diagram?kitSetup(k):''}
  ${k.test?fold('Our fair test',k.test.map((x,i)=>pair(['Change','Keep the same','Measure'][i],x)).join('')):''}
  ${k.sample?fold(k.id==='sprint'?'See one possible idea':'Examples to try',list(k.sample)):''}
  ${k.method&&!k.wires&&!k.diagram?fold('Build instructions',`<ol>${k.method.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`):''}
  ${fold('Parts for one team',list(k.parts)+pair('If you need another way',k.fallback))}
  <div class="links">${k.links.slice(k.wires||k.diagram?1:0).map(link).join('')}</div></section>
- <section class="task"><p class="label">Your turn &nbsp; / &nbsp; ${step+1} of ${k.steps.length}</p><h2>${esc(a[2])}</h2>${pair('Look for',a[3])}
- ${fold('Need a starting point?',`<p>${esc(k.support)}</p>`)}
+ <section class="task"><p class="label">Your turn &nbsp; / &nbsp; ${step+1} of ${k.steps.length}</p><h2>${esc(a[2])}</h2>${k.id==='cyber'?cyberActivity(k,step):screen==='9-code'&&step===2?modelView():''}${pair('Look for',a[3])}
+ ${fold('Need a starting point?',`<p>${esc(k.id==='cyber'&&step?['','Start with the visitor. Should this person be able to change a time?','Compare the scheduled time with the time when each copy was saved.'][step]:k.support)}</p>`)}
  <div class="controls">${step?button('prev','Back','plain'):''}${step===k.steps.length-1?href(screen+'/show','Show your work','btn'):button('next','Next')}</div></section></div>
  ${k.variants?fold('Choose a community partner',`<p>Choose one idea or ask a local partner what they need. Agree what you will measure and what you will give them at the April science fair.</p>`+k.variants.map(([x,v])=>pair(x,v)).join(''),step===0?'open':''):''}
  ${k.id==='sprint'?`<aside class="note"><strong>Choose your own problem.</strong> The AI partner tab shows one example. Change the user, action and test to fit your idea. ${href('ai','How to get started')}</aside>`:''}
@@ -183,18 +352,18 @@ function aiCard(k,l){
  const t=T[language];
  return `<div class="duo"><section class="paper">${pair(t[5],l?l[4]:k.first)}<h2>${t[6]}</h2>${copyBlock(l?l[5]:k.prompt)}
  <small>${t[10]}</small><div class="links">${(k.id==='sprint'?k.links:[['Gemini','https://gemini.google.com/']]).map(link).join('')}</div></section>
- <section class="task">${pair(t[7],l?l[6]:k.verify)}${pair(t[8],l?l[3]:k.solo)}
+ <section class="task">${pair(t[7],l?l[6]:k.verify)}${pair(t[8],l?l[3]:k.solo)}${l?'':litLinks(k)}
  ${l?'':`<p class="note">Show one decision. “AI suggested … I checked … I kept or changed it because …” You can say it aloud.</p>${href('ai','AI partner guide')}`}</section></div>`;
 }
 function assess(k,l){
  const t=T[language];
  return `<div class="duo"><section class="paper"><h2>${t[2]}</h2>${(l?l[7]:k.evidence).map((s,i)=>`<label class="tick"><input type="checkbox" data-index="${i}" ${isTicked(i)?'checked':''}><span>${l?'':`<b>${names[i]}</b>`}${esc(s)}</span></label>`).join('')}
  ${l?'':`<small>These reminders stay in this tab. Show the real project to your teacher.</small>`}</section><section class="task"><p class="label">${t[8]}</p><h2>${esc(l?l[3]:k.solo)}</h2>
- ${pair(t[7],l?l[6]:k.verify)}${l?'':`<div class="links">${href(k.id==='fair'?'engineering/'+k.year:'rubric','How assessment works','link')}${href(screen,'Back to build','link')}</div>`}</section></div>`;
+ ${pair(t[7],l?l[6]:k.verify)}${l?'':`<div class="links">${href(k.id==='fair'?'engineering/'+k.year:'rubric','How assessment works','link')}${href(screen,k.id==='cyber'?'Back to simulation':'Back to build','link')}</div>`}</section></div>`;
 }
 function book(k){
  return `<div class="duo"><section class="paper"><p class="label">Quick reference</p>${k.notes.map(([a,b])=>`<div class="def"><bdi>${esc(a)}</bdi><p>${esc(b)}</p></div>`).join('')}</section>
- <section class="task">${k.example?`<h2>${esc(k.example[0])}</h2><p>${esc(k.example[2])}</p>${copyBlock(k.example[1],true)}`:`<h2>Return to your project</h2><p>${esc(k.goal)}</p>`}<div class="links">${k.links.map(link).join('')}</div>${href(screen,'Back to build','plain')}</section></div>`;
+ <section class="task">${k.example?`<h2>${esc(k.example[0])}</h2><p>${esc(k.example[2])}</p>${copyBlock(k.example[1],true)}`:`<h2>Return to your project</h2><p>${esc(k.goal)}</p>`}<div class="links">${k.links.map(link).join('')}</div>${href(screen,k.id==='cyber'?'Back to simulation':'Back to build','plain')}</section></div>`;
 }
 function translated(k,l){
  let t=T[language];
@@ -202,7 +371,8 @@ function translated(k,l){
 }
 function kit(key,path){
  let k=kits[key],p=k.slot,l=langs[language]?.[key],t=T[language];
- let tabs=[['',l?t[0]:k.id==='fair'?'Design process':'Build'],['ai',t[1]],['show',t[2]]];
+ if(/^stage-\d+$/.test(path)){const n=Number(path.slice(6));if(k.steps[n]){step=n;saved[key]=n;}path='';history.replaceState(null,'','#'+key)}
+ let tabs=[['',l?t[0]:k.id==='fair'?'Design process':k.id==='cyber'?'Simulation':'Build'],['ai',t[1]],['show',t[2]]];
  if(!l)tabs.push(['challenge','Extra challenge'],['notes','Notebook']);
  if(!tabs.some(x=>x[0]===path))path='';
  let title=l?l[0]:k.title;
@@ -210,14 +380,15 @@ function kit(key,path){
  return `<div class="bar">${navBack(k.year)}<select id="lang" aria-label="Student card language">${Object.entries(langNames).map(([v,n])=>`<option value="${v}" ${v===language?'selected':''}>${n}</option>`).join('')}</select></div>
  <article class="y${k.year}" lang="${language==='zh'?'zh-Hans':language}" dir="${language==='he'?'rtl':'ltr'}"><div class="kit-title"><div>${head('Year '+k.year+'  /  '+p[0]+'  /  '+p[1],title,l?l[1]:k.id==='fair'?k.brief:k.goal)}</div>${l?'':`<aside>${k.id==='fair'?`<strong>Year ${k.year} · ${esc(fairData.standards[k.year].focus)}</strong><p>${esc(k.goal)}</p>`:`<p>${esc(k.brief)}</p><strong>${esc(k.question)}</strong>`}</aside>`}</div>
  <nav class="tabs" aria-label="Kit">${tabs.map(([v,n])=>href(key+(v?'/'+v:''),n,path===v?'here':'')).join('')}</nav>
- ${path==='ai'?aiCard(k,l):path==='show'?assess(k,l):path==='notes'?book(k):path==='challenge'?`<div class="duo"><section class="task"><p class="label">Extra challenge</p><h2>${esc(k.depth)}</h2>${href(key+'/notes','Open notebook','plain')}</section>${box('Show it working',list(['Show the problem with the first version.','Demonstrate the change with the same test.','Name one thing your design still cannot do.'])+`<div class="links">${k.links.map(link).join('')}</div>`,'paper')}</div>`:l?translated(k,l):build(k)}
- ${l?'':`<div class="links">${href('lessons/'+k.year+'/'+k.slot[2].split('–')[0],'Teacher lesson plans · PDF','link')}</div>`}
+ ${path==='ai'?aiCard(k,l):path==='show'?assess(k,l):path==='notes'?book(k):path==='challenge'?`<div class="duo"><section class="task"><p class="label">Extra challenge</p><h2>${esc(k.depth)}</h2>${href(key+'/notes','Open notebook','plain')}</section>${box('Show it working',list(k.id==='cyber'?['Give the judge only the access needed to score.','Show what a visitor can see. Keep helper contacts private.','Act out the end of the ten minutes. Check the judge can no longer edit.']:['Show the problem with the first version.','Demonstrate the change with the same test.','Name one thing your design still cannot do.'])+`<div class="links">${k.links.map(link).join('')}</div>`,'paper')}</div>`:l?translated(k,l):build(k)}
+ ${l?'':`<div class="links">${href('lessons/'+k.year+'/'+k.slot[2].split('–')[0],'Teacher lesson plans · PDF','link')}${k.id==='cyber'?'<a class="link" href="year-9-cybersecurity.pdf" download>Print the three cases ↓</a>':''}</div>`}
  </article>`;
 }
 const saved={};
 const isTicked=i=>!!saved[screen+'-'+i];
 function aiGuide(){
  return `${head('Hybrid intelligence','Work with AI','You decide what matters. AI can offer a second idea. Your own test decides what stays.')}
+ <div class="links">${href('literacy','AI literacy · Practise and assess','btn')}</div>
  <div class="grid2">${habits.map(([a,b])=>box(a,`<p>${esc(b)}</p>`,'paper')).join('')}</div>
  <section class="band"><div><p class="label">December – January · Years 6–9</p><h2>Canva Code competition</h2><p>Choose an SDG and a user. Draw five ideas. Compare three. Ask Canva Code to build the one you choose.</p></div><div class="quick">${[6,7,8,9].map(y=>href(y+'-sprint/ai','Year '+y+' · Example')).join('')}</div></section>
  <div class="grid2">${box('At the computer',`<ol><li>Sketch the buttons and decide what each one does.</li><li>On the Canva homepage, choose Code. Use invented data. Leave Canva Sheets disconnected.</li><li>Open AI partner in your project. Adapt the prompt to your design. Try the preview.</li><li>Keep the first version. Ask for one specific fix. Repeat the same test.</li></ol><div class="links">${sources.slice(8,10).map(link).join('')}</div>`,'paper')}
@@ -225,7 +396,7 @@ function aiGuide(){
 }
 function rubric(){
  return `${head('Assessment','Show what you can do','Work with your team. Then show your teacher your own decision and one change you can make with AI closed.')}
- <div class="links">${href('engineering','Science fair grades and judging sheets','link')}</div>
+ <div class="links">${href('engineering','Science fair grades and judging sheets','link')}${href('literacy','AI literacy · Individual assessment','link')}</div>
  <div class="grid2">${levels.map(([n,d])=>box(n,`<p>${esc(d)}</p>`,'paper')).join('')}</div>
  <h2 class="gap">What counts as evidence?</h2>
  ${fold('The design',list(['Investigate · Show who needs this and what you found out.','Design · Show two options or a trade-off. Explain your choice.','Make · Run the build and explain which part you made.','Evaluate · Show a test, a change and the result, or explain why the original worked.']),'open')}
@@ -233,12 +404,10 @@ function rubric(){
  <div class="note">Use Show your work in each kit for the exact task. ${href('home','Choose a project')}</div>`;
 }
 function plan(){
- return `${head('Design & computing  /  Years 6 – 9','The year at a glance','Years 7 and 8 build four autumn projects. All years take part in the Canva Code competition in December and January. The Tech for Change science fair competition runs from February to April.')}
- <div class="tablewrap"><table><thead><tr><th>Suggested timing</th>${[6,7,8,9].map(y=>`<th>${href(y,'Year '+y)}</th>`).join('')}</tr></thead><tbody>${['code','make','sensors','quiz','sprint','fair','show'].map((id,i)=>`<tr><th>${kits['7-'+id].slot[0]}${id==='fair'?'<br>Tech for Change':''}<small>Weeks ${kits['7-'+id].slot[2]}</small></th>${[6,7,8,9].map(y=>{
- if([6,9].includes(y)&&i<4){if(i%2)return '';const key=y+'-'+(i===0?'code':'make');return `<td rowspan="2">${href(key,kits[key].title)}</td>`}
- const key=y+'-'+id;return `<td>${href(key,kits[key].title)}${id==='fair'?'<small>'+esc(fairData.standards[y].focus)+'</small>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ return `${head('Design & computing  /  Years 6 – 9','The year at a glance','Year 9 finishes the autumn with a cybersecurity simulation in November. All years take part in the Canva Code competition in December and January. The Tech for Change science fair competition runs from February to April.')}
+ <div class="tablewrap"><table><thead><tr><th>Suggested timing</th>${[6,7,8,9].map(y=>`<th>${href(y,'Year '+y)}</th>`).join('')}</tr></thead><tbody>${calendarRows()}</tbody></table></div>
  <p class="note">Weeks are planning blocks. Keep the existing Year 7 and 8 lesson numbers. Choose your app in December. Build, test and show it in January. Choose a need affecting Humans, Animals or Nature. Design your own solution and bring the evidence to the fair.</p>
- <div class="links">${href('engineering','Tech for Change · Assessment and student kits','link')}</div>
+ <div class="links">${href('engineering','Tech for Change · Assessment and student kits','link')}${href('ideas','Theory by project','link')}${href('literacy','AI literacy · Years 7–9','link')}</div>
  <h2 class="gap">What changes each year?</h2>
  ${Object.entries(years).map(([y,v])=>fold('Year '+y+' · '+v[0],`<p>${esc(v[2])}</p>${list(coverage[y])}<div class="links">${href(y,'See kits','link')}${['7','8'].includes(y)?link(['Full weekly map','../year-'+y+'/curriculum-map/']):''}</div>`)).join('')}
  <h2 class="gap">Team skills</h2>${fold('From research to the exhibition',list(['Research · Check one claim against an observation or a named source.','Thinking · Find a case that could prove your rule wrong.','Collaboration · Swap builder and tester. Show the next person how to run your part.','Self-management · Keep a working copy before a change. Reopen it if the change fails.','Communication · Give a one-minute demonstration. Make the limit of your claim clear.']),'open')}
@@ -247,10 +416,10 @@ function plan(){
 function render(reset=false){
  let [key,path='']=location.hash.slice(1).split('/');
  if(key==='content'){main.focus();return;}
- if(!Object.hasOwn(kits,key)&&!Object.hasOwn(years,key)&&!['home','ai','plan','rubric','sources','lessons','engineering'].includes(key))key='home';
+ if(!Object.hasOwn(kits,key)&&!Object.hasOwn(years,key)&&!['home','ai','plan','rubric','sources','lessons','engineering','literacy','ideas'].includes(key))key='home';
  if(screen!==key){prev=screen;screen=key;step=Object.hasOwn(saved,key)?saved[key]:0;}
  document.title='Project kits · Tech for Change';
- main.innerHTML=key==='engineering'?engineering(path):key==='lessons'?teacherPlans(path,location.hash.split('/')[2]):Object.hasOwn(kits,key)?kit(key,path):Object.hasOwn(years,key)?route(key):key==='ai'?aiGuide():key==='plan'?plan():key==='rubric'?rubric():key==='sources'?head('Curriculum design','Framework & sources','The project criteria are school-designed. The kits draw on selected ideas from these references.')+`<div class="grid2">${sources.map(s=>`<div class="paper">${link(s)}<p>${esc(s[2])}</p></div>`).join('')}</div>`:home();
+ main.innerHTML=key==='literacy'?literacyPage(path,location.hash.split('/')[2]):key==='ideas'?ideaIndex(path,location.hash.split('/')[2]):key==='engineering'?engineering(path):key==='lessons'?teacherPlans(path,location.hash.split('/')[2]):Object.hasOwn(kits,key)?kit(key,path):Object.hasOwn(years,key)?route(key):key==='ai'?aiGuide():key==='plan'?plan():key==='rubric'?rubric():key==='sources'?head('Curriculum design','Framework & sources','The project criteria are school-designed. The kits draw on selected ideas from these references.')+`<div class="grid2">${sources.map(s=>`<div class="paper">${link(s)}<p>${esc(s[2])}</p></div>`).join('')}</div>`:home();
  document.querySelectorAll('.toplinks a').forEach(x=>x.classList.toggle('active',x.hash==='#'+key||(x.hash==='#home'&&(years[key]||kits[key]))));
  if(reset){window.scrollTo(0,0);main.focus({preventScroll:true});}
  if(key==='lessons'&&document.querySelector('.lp-row.chosen:not(:first-child)'))requestAnimationFrame(()=>document.querySelector('.lp-row.chosen')?.scrollIntoView({block:'center'}));

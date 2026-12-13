@@ -11,8 +11,8 @@
     {
       "week": 1,
       "title": "Remember the Lights · Match each light",
-      "learn": "Players use digits 1, 2 and 3. Python counts list positions from 0.",
-      "make": "Place a card by each light in the Pico guide. Use leds[0], then leds[1], then leds[2] to flash them.",
+      "learn": "Players use digits 1, 2 and 3. Python counts list positions from 0.    Binary · one bit per light · Use three bits to describe one instant. Read red, yellow, green in that order. Write 1 for on and 0 for off. Red alone is 100.",
+      "make": "Place a card by each light in the Pico guide. Use leds[0], then leds[1], then leds[2] to flash them.    A player saw 101 during a single flash. Which lights were on? What would you check in the code?",
       "evidence": "The first light is red, the second yellow and the third green.",
       "codes": "ICT2 ICT3 ICT4",
       "status": "Project plan",
@@ -41,8 +41,8 @@
     {
       "week": 4,
       "title": "Press the Pattern · Read one button",
-      "learn": "A button with a pull-up reads 1 when released and 0 when pressed.",
-      "make": "Run the red button check in the Pico guide. Leave it alone once. Run again and hold red for the reading.",
+      "learn": "A button with a pull-up reads 1 when released and 0 when pressed.    Sampling a button · A sample is one reading at one moment. Your Pico checks the button once, three seconds after the cue.    AI literacy · Generated code can look correct and still mishandle one case. A counterexample is one case that proves a claim wrong.",
+      "make": "Run the red button check in the Pico guide. Leave it alone once. Run again and hold red for the reading.    Try a quick tap in the first second. Then run again and hold the button until the reading. Why do the results differ?    AI says any tap counts. Your Pico reads the button at 3 seconds. Try tapping early, then holding across the reading.",
       "evidence": "The first run shows 1. The held button gives 0.",
       "codes": "ICT1 ICT2 ICT5 ICT7 DT2",
       "status": "Project plan",
@@ -81,8 +81,8 @@
     {
       "week": 8,
       "title": "Vault Run · Learn the moves",
-      "learn": "A threshold is the number that separates two groups. Here, below 100 cm is N for near. The rest is F for far.",
-      "make": "Click the two silver circles. Slide to about 40 cm, then 180 cm, then 40 cm. Wait for each Saved message before moving.",
+      "learn": "A threshold is the number that separates two groups. Here, below 100 cm is N for near. The rest is F for far.    Boundary tests · A boundary is where a rule changes its answer. Test a value just below it, exactly on it and just above it.",
+      "make": "Click the two silver circles. Slide to about 40 cm, then 180 cm, then 40 cm. Wait for each Saved message before moving.    The vault uses cm < 100 for near. Predict the letters for 99, 100 and 101 cm. Check the distances printed in the terminal.",
       "evidence": "The terminal shows NFN. The small light on the Pico comes on.",
       "codes": "ICT2 ICT3 ICT5 ICT6",
       "status": "Project plan",
@@ -111,8 +111,8 @@
     {
       "week": 11,
       "title": "Quiz Boss · Write your own round",
-      "learn": "Matching list positions keep each question, its choices and its correct letter together.",
-      "make": "Replace the first question and its options. Update the first letter in keys. Keep each display line within 16 characters.",
+      "learn": "Matching list positions keep each question, its choices and its correct letter together.    Calling a function · A function is a named set of instructions you can reuse. In Quiz Boss, show(top, bottom) puts two lines on the screen.",
+      "make": "Replace the first question and its options. Update the first letter in keys. Keep each display line within 16 characters.    Find show(questions[i], choices[i]). If the choices appeared above the question, which two inputs would you swap back?",
       "evidence": "Ask a partner to play. Try a wrong choice and the correct one on separate runs.",
       "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
       "status": "Project plan",
@@ -123,7 +123,7 @@
       "title": "Quiz Boss · Check a fair finish",
       "learn": "A game can stop early when one side has no lives left.",
       "make": "Try a turn with no button held. Restart and answer the first two questions correctly. Restart for another team.",
-      "evidence": "No press earns no point. Two wins end the match before question three. A restart restores both lives. Individual check · Swap two choices in one question. Move its correct letter as well. Show why the old button now loses a life.",
+      "evidence": "No press earns no point. Two wins end the match before question three. A restart restores both lives. Individual check · Swap two choices in one question. Move its correct letter as well. Show why the old button now loses a life.    Individual AI check · A point on the buzzer. Traces both rules, identifies a wrongly scored case and uses a new limit to test the repair.",
       "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
       "status": "Project plan",
       "link": "../../kits/#8-quiz"
@@ -141,8 +141,8 @@
     {
       "week": 14,
       "title": "Create. Code. Change. · Choose an idea",
-      "learn": "Five quick sketches help you see different ways to solve the same problem.",
-      "make": "Draw five ideas. Make one wild. Pick three. Say one strength and one drawback of each, then choose. Keep the alternatives and explain why one fits the user best.",
+      "learn": "Five quick sketches help you see different ways to solve the same problem.    AI literacy · A design can be biased towards the people whose needs were considered first.",
+      "make": "Draw five ideas. Make one wild. Pick three. Say one strength and one drawback of each, then choose. Keep the alternatives and explain why one fits the user best.    An app gives different feedback using green and red alone. How could a player use it without colour?",
       "evidence": "Show the action a user will take and the result they should see.",
       "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
       "status": "Project plan",
@@ -163,7 +163,7 @@
       "title": "Create. Code. Change. · Show your entry",
       "learn": "The app is only part of the story. Your choices matter too.",
       "make": "Demo the app in class. Show your sketches, the test and your change. Give your teacher the project pack with an app preview.",
-      "evidence": "Each person explains one decision with AI closed. Ask your teacher before sharing. Individual check · Act out a replay after one answer. Decide what to keep and what to clear. Explain why.",
+      "evidence": "Each person explains one decision with AI closed. Ask your teacher before sharing. Individual check · Act out a replay after one answer. Decide what to keep and what to clear. Explain why.    Individual AI check · Is replay fair?. Separates finishing from access, compares controls and proposes a test for a new fault.",
       "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
       "status": "Project plan",
       "link": "../../kits/#8-sprint"
@@ -231,8 +231,8 @@
     {
       "week": 23,
       "title": "Connect, run and reset",
-      "learn": "I can trace a result through a complete working prototype.",
-      "make": "Join your parts. Follow one action from the start to the result. Label the information passed on. Run two different cases in succession. Have another operator reset and repeat in reverse order.",
+      "learn": "I can trace a result through a complete working prototype.    AI literacy · AI might summarise only successful attempts if those are the only times recorded.",
+      "make": "Join your parts. Follow one action from the start to the result. Label the information passed on. Run two different cases in succession. Have another operator reset and repeat in reverse order.    Three people start. One finishes in 6 seconds and two give up. What is missing from “Average time 6 seconds”?",
       "evidence": "Show where each part gets its input and that a fresh trial is free of the previous result.",
       "codes": "DT3 DT4 DT6",
       "status": "Project plan",
@@ -263,7 +263,7 @@
       "title": "Improve without hiding a new fault",
       "learn": "I can test a revision against the target and an earlier success.",
       "make": "Change one feature linked to a recorded problem. Keep the earlier version or a labelled record. Repeat matched trials. Recheck the difficult case and an earlier success. Decide which version wins.",
-      "evidence": "Show both results, a side effect you checked and a reason to keep or undo the change.",
+      "evidence": "Show both results, a side effect you checked and a reason to keep or undo the change.    Individual AI check · The missing attempts. Accounts for missing finishes, considers access and distinguishes assisted trials.",
       "codes": "DT3 DT5",
       "status": "Project plan",
       "link": "../../kits/#8-fair"
@@ -331,8 +331,8 @@
     {
       "week": 33,
       "title": "Animal Track Decoder · Week 1 · Test the clues",
-      "learn": "Using a number and a name helps visitors who cannot rely on colour.",
-      "make": "Label the buttons. Try the cards in order, then mix them up. Ask a visitor to point out the clue in a track.",
+      "learn": "Using a number and a name helps visitors who cannot rely on colour.    Searching or looking up · A linear search checks items one by one. An index takes you straight to a known list position.",
+      "make": "Label the buttons. Try the cards in order, then mix them up. Ask a visitor to point out the clue in a track.    Card 3 is now first in the pile. Compare searching the cards for number 3 with looking up its answer in the original list. What stays the same?",
       "evidence": "The correct animal stays the same when you move a card. The visitor can explain one distinguishing feature.",
       "codes": "ENT1 ENT4",
       "status": "Project plan",

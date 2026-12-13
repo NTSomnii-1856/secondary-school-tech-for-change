@@ -136,3 +136,34 @@ h1,h2,p{overflow-wrap:anywhere}main>.grid2{margin-top:24px}
 @media(max-width:850px){.lens{grid-template-columns:repeat(3,1fr);gap:8px}.lens-label{grid-column:1/-1}.pillar{flex-direction:column;gap:1px;font-size:.95rem;padding:5px 2px}.pillar svg{height:42px;width:55px}.scoregrid,.fair-years{grid-template-columns:1fr}}
 @media(max-width:510px){.progress:has(+.lens){display:grid;grid-template-columns:1fr 1fr;gap:5px}.progress:has(+.lens) button{font-size:.88rem;line-height:1.25;padding:6px;min-height:43px}.calc{font-size:.76rem}.calc input{padding:3px}.fair-duo .task h2{font-size:1.19rem}}
 @media print{.lens,.links,.progress{display:none!important}.scoregrid details,.lp-row{break-inside:avoid}.handout.long{line-height:1.21;font-size:10pt}.handout.long .line h2{margin-top:5pt}.handout.long .line p{margin-bottom:2pt}}
+
+.cy-desk{padding:14px;background:#fff7e7;border:1px solid #d5bb93;border-radius:12px;line-height:1.45}
+.cy-desk .cy-event{margin:10px 0;padding:10px 12px;background:#fff;border-left:4px solid #995a2e}
+.cy-desk .cy-actions{display:grid;gap:7px;margin:6px 0}
+.cy-desk button,.cy-desk select{border:1.3px solid #44695c;border-radius:8px;min-height:44px;background:white;padding:8px 11px;font-size:1rem}
+.cy-desk button{font-weight:bold;text-align:left;width:100%}
+.cy-desk button:hover,.cy-desk button[aria-pressed=true]{background:#214941;color:white}
+.cy-desk button[aria-pressed=true]::before{content:'› ';font-weight:bold}
+.cy-desk :is(button,select):focus-visible{outline:3px solid #8a4319;outline-offset:2px}
+.cy-desk .cy-reply{background:#ffdfbd;color:#492d20;border-radius:8px;margin:10px 0;padding:10px 12px}
+.cy-desk .cy-reply.cy-ok{background:#d7efd8;color:#184337}
+.cy-desk fieldset{margin:0 0 11px;padding:4px 10px 10px;border:1px solid #aeb9af;min-width:0;border-radius:10px}
+.cy-desk legend{font-weight:bold;padding:0 5px}
+.cy-desk label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:6px 0}
+.cy-desk select{width:128px;max-width:100%}
+
+.ks-select,.ks-rubric{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.ks-select a,.ks-index nav a{display:grid;gap:6px;border:1px solid var(--rule);padding:15px 19px;border-radius:12px;background:#fffefa;text-decoration:none;color:var(--ink);line-height:1.35}
+.ks-select a:hover,.ks-select a[aria-current],.ks-index a.here,.ks-index nav a:hover{background:var(--wash);border-color:var(--ink);box-shadow:2px 3px var(--ink)}
+.ks-select .label{margin:0}.ks-select b{font-size:1.12rem}.ks-rubric details{align-self:start;margin:0;background:#fffefa;border:1px solid var(--rule);border-radius:11px;padding:8px 13px}
+.ks-nav{margin:19px 0}.ks-case h2{line-height:1.4;font-size:1.38rem}.ks-case .paper h2{margin-bottom:20px}
+.ks-prompt{display:block;line-height:1.35;font-size:.95rem;margin-top:8px}
+.ks-index{display:grid;grid-template-columns:1fr 2fr;gap:1.3rem;align-items:start}.ks-index nav{display:grid;gap:10px}.ks-index .paper,.ks-case .paper{min-width:0}
+.ks-bite,.model-lab{margin:18px 0;border-radius:12px;background:color-mix(in srgb,var(--wash) 32%,white);padding:17px;border-left:4px solid var(--ink)}
+.ks-bite h3{margin:8px 0;font-size:1.15rem}.ks-bite p,.model-lab p{margin-bottom:11px}
+.try-line{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;line-height:1.45}
+.ks-bite details{margin-bottom:0}.model-lab svg{display:block;width:100%;max-width:385px;margin:0 auto 13px;background:#fffefa;border-radius:10px}
+.model-lab select{font-size:1rem;margin-inline-start:5px}.model-lab [role=status] p:last-child{margin:0}
+.toplinks{gap:16px}.model-lab button{max-width:100%;white-space:normal}
+@media(max-width:780px){.ks-select,.ks-index,.ks-rubric{grid-template-columns:1fr;gap:8px}.ks-select a{padding:10px 12px}.ks-select b{font-size:1rem}.ks-bite,.model-lab{padding:10px}.ks-case h2{font-size:1.18rem}.ks-index nav a{padding:10px}.ks-index .paper{padding:16px}}
+@media print{.ks-select,.ks-nav,.ks-index nav{display:none!important}.ks-index,.ks-rubric{display:block}.ks-rubric details{break-inside:avoid}}
