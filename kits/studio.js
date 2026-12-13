@@ -56,6 +56,81 @@ ru:['Твой ход','Работа с ИИ','Покажи результат','
 zh:['轮到你了','AI 伙伴','展示成果','下一步','上一步','先自己想','向 AI 提问','验证建议','关掉 AI','复制','只用虚构的例子。需要使用权限时，请找老师。','步骤','已复制','独立试一试','英文指南'],
 he:['תורכם','שותף בינה מלאכותית','הציגו את העבודה','הבא','הקודם','לפני ששואלים','שאלו את הבינה המלאכותית','בדקו את העצה','אחרי שסוגרים את הבינה המלאכותית','העתקה','השתמשו בדוגמאות מומצאות בלבד. אם צריך גישה, פנו למורה.','שלב','הועתק','נסו בעצמכם','מדריך באנגלית']
 };
+const fairData=window.library.engineering;
+const fairMemo={};
+const fairState=k=>fairMemo[k.year]??={pillar:-1,example:false,table:Array(9).fill(''),measure:'',better:'less'};
+const drawings=[
+'<path d="M7 56 Q7 35 23 35 Q35 35 40 48 Q43 37 57 37 Q72 37 74 56 M20 57V48 M60 56V49"/><circle cx="23" cy="21" r="10"/><circle cx="57" cy="23" r="9"/><path d="M40 23 C20 7 39 5 40 13 C47 2 57 11 40 23Z" fill="#FC9978"/>',
+'<path d="M23 33 Q-3 5 18 7 Q32 8 38 25 Q52 1 62 12 Q71 23 51 34" fill="#fff"/><ellipse cx="38" cy="38" rx="25" ry="15" fill="#ffda66"/><path d="M26 26Q19 37 26 50 M39 24Q31 37 38 52 M47 27L51 17 M58 28L65 21 M13 38H6 M30 52L24 58 M43 53L40 59"/><circle cx="54" cy="37" r="1.8" fill="#173a33"/>',
+'<path d="M9 55Q37 49 69 55 M38 53Q41 29 56 18"/><path d="M42 37Q37 11 70 7Q69 43 42 37Z M37 43Q36 14 8 19Q7 42 37 43Z" fill="#B3DB75"/><path d="M20 29L39 45 M42 37L56 22"/>'
+];
+const lensIcon=i=>`<svg width="66" height="56" aria-hidden="true" viewBox="0 0 80 64" fill="none" stroke="#1b423b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">${drawings[i]}</svg>`;
+function fairExample(k){
+ const state=fairState(k),i=state.pillar,r=fairData.routes[i];
+ if(!r)return '<p class="choose-tip">Try a pillar above for an example. You can also follow your own idea.</p>';
+ return `<div class="ex-note"><p class="label">${esc(r[0])} · A question to explore</p><p>${esc(r[2])}</p>
+ <details data-example ${state.example?'open':''}><summary>One possible design · ${esc(r[1])}</summary><div><p>${esc(r[3][step])}</p>${i===1?link(['Explore the beehive research','../community-project/smart-beehive/']):''}</div></details></div>`
+}
+function fairTest(k){
+ const state=fairState(k);
+ return fold('Compare my results · optional',`<p>Use this for a count, time or measurement. Repeat the same task three times for each version. Keep your own record. These figures clear when you reload.</p>
+ <label>What did you measure? <input id="unit" maxlength="35" placeholder="e.g. water lost in ml" value="${esc(state.measure)}"></label>
+ <label>My aim <select id="aim"><option value="less">A smaller number</option><option value="more" ${state.better==='more'?'selected':''}>A bigger number</option></select></label>
+ <div class="calc"><b>Version</b><b>Try 1</b><b>Try 2</b><b>Try 3</b>${['Before','First build','Improved'].map((v,j)=>`<b>${v}</b>${[0,1,2].map(n=>`<input type="number" step="any" inputmode="decimal" aria-label="${v} try ${n+1}" data-value="${3*j+n}" value="${esc(state.table[3*j+n])}">`).join('')}`).join('')}</div>
+ <output aria-live="polite" id="compare">${esc(comparison(state))}</output><p>Did you reach the target you agreed? If one trial looks odd, find out why before making a claim.</p>`)
+}
+function comparison(s){
+ const vals=s.table;
+ if(vals.some(v=>!v.trim()||!Number.isFinite(Number(v))))return 'Add your nine readings to compare the averages. Leave missing results blank until you can repeat that trial.';
+ const means=[0,3,6].map(i=>vals.slice(i,i+3).reduce((a,v)=>a+Number(v)/3,0));
+ if(means.some(v=>!Number.isFinite(v)))return 'Check the size of your measurements.';
+ const fmt=n=>Number(n.toPrecision(5)).toString();
+ const relation=(u,v)=>u===v?'the same as':(u<v)===(s.better==='less')?'better than':'worse than';
+ return `Averages${s.measure?' for '+s.measure:''} · Before ${fmt(means[0])} / First build ${fmt(means[1])} / Improved ${fmt(means[2])}. On this measure the last version is ${relation(+fmt(means[2]),+fmt(means[0]))} the starting point and ${relation(+fmt(means[2]),+fmt(means[1]))} the first build.`
+}
+function fairBuild(k){
+ const a=k.steps[step],s=fairState(k);
+ const hints=['Walk through an ordinary day. Where does someone struggle, waste a resource or need help?','Try this sentence aloud. “We want to reduce ___ from ___ to ___ without ___.”','Try three different actions. Could you prevent the problem, warn someone or make the job easier?','Use scrap materials to see if the important action works. Ask a teammate to try it.','Use the same task each time. Write down or show the starting result, first build and retest.','Let the visitor try first. Then tell them what you changed and which result made you change it.'];
+ return `<div class="progress" aria-label="Engineering design process">${k.steps.map((v,i)=>button('step'+i,(i+1)+' · '+v[0],step===i?'here':'')).join('')}</div>
+ <section class="lens" aria-label="Project choices"><div class="lens-label"><strong>${step===0?'Who or what needs help?':'Your pillar'}</strong><small>Choose any problem. Examples are optional.</small></div>
+ ${fairData.routes.map((r,i)=>`<button type="button" class="pillar p${i}" data-pillar="${i}" aria-pressed="${i===s.pillar}">${lensIcon(i)}<span>${esc(r[0])}</span></button>`).join('')}</section>
+ <div class="duo fair-duo"><section class="paper"><p class="label">Learn · ${step===1?'Week':'Weeks'} ${fairData.schedule[step]}</p><h2>${esc(a[0])}</h2><p>${esc(a[1])}</p><div id="fairExample" aria-live="polite">${fairExample(k)}</div></section>
+ <section class="task"><p class="label">Your turn · ${step+1} of 6</p><h2>${esc(a[2])}</h2>${pair('Show your team',a[3])}
+ ${fold('Need a starting point?',`<p>${esc(hints[step])}</p>`)}
+ ${step===3?fold('Materials you could use',list(k.parts)+`<p>${esc(k.fallback)}</p>`):''}
+ ${step===4?fairTest(k):''}
+ ${step===5?fold('What the judges look for',list(fairData.team.map(t=>t[0]+' · '+t[3]))):''}
+ <div class="controls">${step?button('prev','Back','plain'):''}${step===5?href(screen+'/show','Show your work','btn'):button('next','Next')}</div></section></div>
+ <div class="links"><a class="link" href="fair/year-${k.year}-student-kit.pdf" download>Student kit · PDF ↓</a>${href('engineering','How the fair is assessed','link')}</div>`
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-pillar]');if(!b)return;
+ const k=kits[screen],s=fairState(k);
+ s.pillar=s.pillar===+b.dataset.pillar?-1:+b.dataset.pillar;s.example=false;
+ main.querySelectorAll('button[data-pillar]').forEach(v=>v.setAttribute('aria-pressed',String(+v.dataset.pillar===s.pillar)));
+ main.querySelector('#fairExample').innerHTML=fairExample(k)
+});
+main.addEventListener('toggle',e=>{if(e.target.matches('[data-example]')&&e.target.isConnected&&kits[screen]?.id==='fair')fairState(kits[screen]).example=e.target.open},true);
+main.addEventListener('input',e=>{
+ const t=e.target;if(!t.matches('[data-value],#unit,#aim'))return;
+ const s=fairState(kits[screen]);if(t.id==='unit')s.measure=t.value;else if(t.id==='aim')s.better=t.value;else s.table[+t.dataset.value]=t.value;
+ main.querySelector('#compare').textContent=comparison(s)
+});
+function engineering(){
+ const grid=(titles,rows)=>`<div class="scoregrid">${rows.map(row=>fold(row[0],row.slice(1).map((desc,i)=>pair(titles[i],desc)).join(''))).join('')}</div>`;
+ return `${head('Tech for Change  /  February – April','How to assess the science fair','Score the team’s evidence at the fair. Track each student’s design decisions separately across the project.')}
+ <div class="links"><a class="btn" href="fair/assessment.pdf" download>Assessment guide · PDF ↓</a><a class="link" href="fair-judging.pdf" download>Judge’s sheet · PDF ↓</a></div>
+ <h2 class="gap">What should I show?</h2>
+ <div class="fair-years">${Object.keys(years).map(y=>`<a href="#${y}-fair"><b>Year ${y}</b><span>${esc(fairData.ages[y])}</span></a>`).join('')}</div>
+ <h2 class="gap">Team competition · 12 points</h2><p>Let the team show its prototype and test results. Ask what changed after feedback. Award 0 for no evidence in a row, or choose the highest description the work meets. Add four scores. Cost, coding complexity and presentation polish earn no extra marks.</p>
+ ${grid(['1 · Starting','2 · Demonstrated','3 · Justified'],fairData.team)}
+ <h2 class="gap">Individual learning · six judgements</h2><p>Ask each member to show their own contribution. Keep a separate level per skill. Mark missing evidence as NE and offer a fresh demonstration. Speech, sketches, access tools and practical demonstrations are welcome.</p>
+ ${grid(['1 · With a model','2 · With a prompt','3 · Independently','4 · In a new situation'],fairData.individual)}
+ <h2 class="gap">When to assess</h2>${fairData.checks.map(v=>fold(v[0],pair(v[2],v[1]))).join('')}
+ <aside class="note"><b>Example</b> A team tests a book stand five times. Page slips fall from four to two, then to one after changing the angle. They meet the target of one slip or fewer. Ask which books they tried before accepting a claim about all books. A student who needed a clue to choose the retest can score 2 for Evaluate even if the team earns 3 for Investigation.</aside>
+ <div class="links">${[6,7,8,9].map(y=>href('lessons/'+y+'/17','Year '+y+' plans','link')).join('')}</div>`;
+}
+
 function home(){
  return `<div class="intro">${head('Years 6 – 9  /  Design & computing','Project kits','Choose your year. Start with a problem, make something and see how it works for someone else.')}</div>
  <div class="years">${Object.entries(years).map(([y,v])=>`<a class="year y${y}" href="#${y}"><div class="artpad">${art(y)}</div><div class="yeartext"><p class="label">Year ${y}</p><h2>${esc(v[0])}</h2><p>${esc(v[1])}</p><strong>See all ${[7,8].includes(+y)?'seven':'five'} kits</strong></div></a>`).join('')}</div>
@@ -65,7 +140,7 @@ function home(){
 }
 function teaser(key){
  const k=kits[key],s=k.slot;
- return `<a class="teaser y${k.year}" href="#${key}"><div class="label">Year ${k.year} &nbsp; / &nbsp; ${s[0]} &nbsp; / &nbsp; ${s[1]}</div><h2>${esc(k.title)}</h2><p>${esc(k.brief)}</p>${tags(k.skills)}</a>`;
+ return `<a class="teaser y${k.year}" href="#${key}"><div class="label">Year ${k.year} &nbsp; / &nbsp; ${s[0]} &nbsp; / &nbsp; ${s[1]}</div><h2>${esc(k.title)}</h2><p>${esc(k.id==='fair'?k.goal:k.brief)}</p>${tags(k.skills)}</a>`;
 }
 function route(y){
  const yr=years[y];
@@ -81,6 +156,7 @@ function kitSetup(k){
  return `<div class="equipment"><div class="links">${link(['Open '+k.links[0][0],k.links[0][1]])}</div>${picture}${model}${fold(title,`<p>${esc(k.example[2])}</p>`+copyBlock(k.example[1],true))}${fold('Setup and controls','<ol>'+k.method.map(s=>`<li>${esc(s)}</li>`).join('')+'</ol>')}</div>`;
 }
 function build(k){
+ if(k.id==='fair')return fairBuild(k);
  const a=k.steps[step];
  return `<div class="progress" aria-label="Build steps">${k.steps.map((s,i)=>button('step'+i, (i+1)+' · '+s[0],i===step?'here':'')).join('')}</div>
  <div class="duo"><section class="paper"><p class="label">Learn</p><h2>${esc(a[0])}</h2><p>${esc(a[1])}</p>
@@ -95,7 +171,6 @@ function build(k){
  <div class="controls">${step?button('prev','Back','plain'):''}${step===k.steps.length-1?href(screen+'/show','Show your work','btn'):button('next','Next')}</div></section></div>
  ${k.variants?fold('Choose a community partner',`<p>Choose one idea or ask a local partner what they need. Agree what you will measure and what you will give them at the April science fair.</p>`+k.variants.map(([x,v])=>pair(x,v)).join(''),step===0?'open':''):''}
  ${k.id==='sprint'?`<aside class="note"><strong>Choose your own problem.</strong> The AI partner tab shows one example. Change the user, action and test to fit your idea. ${href('ai','How to get started')}</aside>`:''}
- ${k.id==='fair'?fold('Tech for Change · April science fair',`<p>Choose Humans, Animals or Nature. Find a partner who needs your design. Agree what to measure before you build.</p><p>At the fair, show a working model, a fair comparison, a change you made and one thing your results cannot tell you. Every team member answers one question.</p>${href('lessons/'+k.year+'/28','School judging guide','link')}`):''}
  ${k.id==='show'?`<aside class="note">Use practice tokens. Your teacher arranges any real donations or sales with the school. Keep free turns available.</aside>`:''}`;
 }
 const copyBlock=(s,isCode=false)=>`<div class="copybox">${isCode?`<pre><code>${esc(s)}</code></pre>`:`<p class="prompt">${esc(s)}</p>`}${button('copy',T[language][9],'plain')}</div>`;
@@ -110,7 +185,7 @@ function assess(k,l){
  const t=T[language];
  return `<div class="duo"><section class="paper"><h2>${t[2]}</h2>${(l?l[7]:k.evidence).map((s,i)=>`<label class="tick"><input type="checkbox" data-index="${i}" ${isTicked(i)?'checked':''}><span>${l?'':`<b>${names[i]}</b>`}${esc(s)}</span></label>`).join('')}
  ${l?'':`<small>These reminders stay in this tab. Show the real project to your teacher.</small>`}</section><section class="task"><p class="label">${t[8]}</p><h2>${esc(l?l[3]:k.solo)}</h2>
- ${pair(t[7],l?l[6]:k.verify)}${l?'':`<div class="links">${href('rubric','How assessment works','link')}${href(screen,'Back to build','link')}</div>`}</section></div>`;
+ ${pair(t[7],l?l[6]:k.verify)}${l?'':`<div class="links">${href(k.id==='fair'?'engineering':'rubric','How assessment works','link')}${href(screen,'Back to build','link')}</div>`}</section></div>`;
 }
 function book(k){
  return `<div class="duo"><section class="paper"><p class="label">Quick reference</p>${k.notes.map(([a,b])=>`<div class="def"><bdi>${esc(a)}</bdi><p>${esc(b)}</p></div>`).join('')}</section>
@@ -122,7 +197,7 @@ function translated(k,l){
 }
 function kit(key,path){
  let k=kits[key],p=k.slot,l=langs[language]?.[key],t=T[language];
- let tabs=[['',l?t[0]:'Build'],['ai',t[1]],['show',t[2]]];
+ let tabs=[['',l?t[0]:k.id==='fair'?'Design process':'Build'],['ai',t[1]],['show',t[2]]];
  if(!l)tabs.push(['challenge','Extra challenge'],['notes','Notebook']);
  if(!tabs.some(x=>x[0]===path))path='';
  let title=l?l[0]:k.title;
@@ -145,6 +220,7 @@ function aiGuide(){
 }
 function rubric(){
  return `${head('Assessment','Show what you can do','Work with your team. Then show your teacher your own decision and one change you can make with AI closed.')}
+ <div class="links">${href('engineering','Science fair grades and judging sheets','link')}</div>
  <div class="grid2">${levels.map(([n,d])=>box(n,`<p>${esc(d)}</p>`,'paper')).join('')}</div>
  <h2 class="gap">What counts as evidence?</h2>
  ${fold('The design',list(['Investigate · Show who needs this and what you found out.','Design · Show two options or a trade-off. Explain your choice.','Make · Run the build and explain which part you made.','Evaluate · Show a test, a change and the result, or explain why the original worked.']),'open')}
@@ -153,10 +229,11 @@ function rubric(){
 }
 function plan(){
  return `${head('Design & computing  /  Years 6 – 9','The year at a glance','Years 7 and 8 build four autumn projects. All years take part in the Canva Code competition in December and January. The Tech for Change science fair competition runs from February to April.')}
- <div class="tablewrap"><table><thead><tr><th>Suggested timing</th>${[6,7,8,9].map(y=>`<th>${href(y,'Year '+y)}</th>`).join('')}</tr></thead><tbody>${['code','make','sensors','quiz','sprint','fair','show'].map((id,i)=>`<tr><th>${kits['7-'+id].slot[0]}<small>Weeks ${kits['7-'+id].slot[2]}</small></th>${[6,7,8,9].map(y=>{
+ <div class="tablewrap"><table><thead><tr><th>Suggested timing</th>${[6,7,8,9].map(y=>`<th>${href(y,'Year '+y)}</th>`).join('')}</tr></thead><tbody>${['code','make','sensors','quiz','sprint','fair','show'].map((id,i)=>`<tr><th>${kits['7-'+id].slot[0]}${id==='fair'?'<br>Tech for Change':''}<small>Weeks ${kits['7-'+id].slot[2]}</small></th>${[6,7,8,9].map(y=>{
  if([6,9].includes(y)&&i<4){if(i%2)return '';const key=y+'-'+(i===0?'code':'make');return `<td rowspan="2">${href(key,kits[key].title)}</td>`}
  const key=y+'-'+id;return `<td>${href(key,kits[key].title)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
- <p class="note">Weeks are planning blocks. Keep the existing Year 7 and 8 lesson numbers. Choose your app in December. Build, test and show it in January. Choose a school, greenhouse or beehive partner and bring them the April result.</p>
+ <p class="note">Weeks are planning blocks. Keep the existing Year 7 and 8 lesson numbers. Choose your app in December. Build, test and show it in January. Choose a need affecting Humans, Animals or Nature. Design your own solution and bring the evidence to the fair.</p>
+ <div class="links">${href('engineering','Tech for Change · Assessment and student kits','link')}</div>
  <h2 class="gap">What changes each year?</h2>
  ${Object.entries(years).map(([y,v])=>fold('Year '+y+' · '+v[0],`<p>${esc(v[2])}</p>${list(coverage[y])}<div class="links">${href(y,'See kits','link')}${['7','8'].includes(y)?link(['Full weekly map','../year-'+y+'/curriculum-map/']):''}</div>`)).join('')}
  <h2 class="gap">Team skills</h2>${fold('From research to the exhibition',list(['Research · Check one claim against an observation or a named source.','Thinking · Find a case that could prove your rule wrong.','Collaboration · Swap builder and tester. Show the next person how to run your part.','Self-management · Keep a working copy before a change. Reopen it if the change fails.','Communication · Give a one-minute demonstration. Make the limit of your claim clear.']),'open')}
@@ -165,10 +242,10 @@ function plan(){
 function render(reset=false){
  let [key,path='']=location.hash.slice(1).split('/');
  if(key==='content'){main.focus();return;}
- if(!Object.hasOwn(kits,key)&&!Object.hasOwn(years,key)&&!['home','ai','plan','rubric','sources','lessons'].includes(key))key='home';
+ if(!Object.hasOwn(kits,key)&&!Object.hasOwn(years,key)&&!['home','ai','plan','rubric','sources','lessons','engineering'].includes(key))key='home';
  if(screen!==key){prev=screen;screen=key;step=Object.hasOwn(saved,key)?saved[key]:0;}
  document.title='Project kits · Tech for Change';
- main.innerHTML=key==='lessons'?teacherPlans(path,location.hash.split('/')[2]):Object.hasOwn(kits,key)?kit(key,path):Object.hasOwn(years,key)?route(key):key==='ai'?aiGuide():key==='plan'?plan():key==='rubric'?rubric():key==='sources'?head('Curriculum design','Framework & sources','The project criteria are school-designed. The kits draw on selected ideas from these references.')+`<div class="grid2">${sources.map(s=>`<div class="paper">${link(s)}<p>${esc(s[2])}</p></div>`).join('')}</div>`:home();
+ main.innerHTML=key==='engineering'?engineering():key==='lessons'?teacherPlans(path,location.hash.split('/')[2]):Object.hasOwn(kits,key)?kit(key,path):Object.hasOwn(years,key)?route(key):key==='ai'?aiGuide():key==='plan'?plan():key==='rubric'?rubric():key==='sources'?head('Curriculum design','Framework & sources','The project criteria are school-designed. The kits draw on selected ideas from these references.')+`<div class="grid2">${sources.map(s=>`<div class="paper">${link(s)}<p>${esc(s[2])}</p></div>`).join('')}</div>`:home();
  document.querySelectorAll('.toplinks a').forEach(x=>x.classList.toggle('active',x.hash==='#'+key||(x.hash==='#home'&&(years[key]||kits[key]))));
  if(reset){window.scrollTo(0,0);main.focus({preventScroll:true});}
  if(key==='lessons'&&document.querySelector('.lp-row.chosen:not(:first-child)'))requestAnimationFrame(()=>document.querySelector('.lp-row.chosen')?.scrollIntoView({block:'center'}));
@@ -201,7 +278,7 @@ render();
 function handout(key,locale='en'){
  const k=kits[key],l=langs[locale]?.[key],t=T[locale],p=k.slot;
  const entry=(h,s)=>`<h2>${esc(h)}</h2><p>${esc(s)}</p>`;
- return `<article class="handout ${k.steps.length===5?'long':''}" dir="${locale==='he'?'rtl':'ltr'}" lang="${locale}">
+ return `<article class="handout ${k.steps.length>=5?'long':''}" dir="${locale==='he'?'rtl':'ltr'}" lang="${locale}">
  <p class="label">Tech for Change &nbsp; / &nbsp; Year ${k.year} &nbsp; / &nbsp; ${p[1]}</p>
  <h1>${esc(l?l[0]:k.title)}</h1>${l?'':'<p>'+esc(k.brief)+'</p>'}<p><strong>${esc(l?l[1]:k.goal)}</strong></p>
  <div class="line">${k.steps.map((a,i)=>`<h2>${i+1} &nbsp; ${l?t[0]:esc(a[0])}</h2><p>${esc(l?l[2][i]:a[2])}</p>${l?'':`<small>${esc(a[3])}</small>`}`).join('')}</div>
