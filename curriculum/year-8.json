@@ -3,576 +3,686 @@
   "updated": "13 December 2026",
   "meta": {
     "title": "Year 8 Python and connected systems",
-    "route": "Python first, then Raspberry Pi Pico MicroPython in Wokwi; full Raspberry Pi computer concepts and hardware where available.",
+    "route": "Raspberry Pi Pico and MicroPython in Wokwi with Tinkercad 3D Design.",
     "next": "Open a kit for the steps, code notebook, challenge and individual demonstration. The original lesson guides keep their earlier numbers.",
     "intro": "Four projects teach Pico MicroPython in Wokwi. All years take part in Create. Code. Change. with Canva Code, then investigate a community need for the April Tech for Change science fair."
   },
   "weeks": [
     {
       "week": 1,
-      "title": "Remember the Lights · Match each light",
-      "learn": "Players use digits 1, 2 and 3. Python counts list positions from 0.    Binary · one bit per light · Use three bits to describe one instant. Read red, yellow, green in that order. Write 1 for on and 0 for off. Red alone is 100.",
-      "make": "Place a card by each light in the Pico guide. Use leds[0], then leds[1], then leds[2] to flash them.    A player saw 101 during a single flash. Which lights were on? What would you check in the code?",
-      "evidence": "The first light is red, the second yellow and the third green.",
-      "codes": "ICT2 ICT3 ICT4",
+      "title": "Remember the Lights · Which light is number one?",
+      "learn": "I can select an LED using its position in a Python list. Binary · one bit per light · Use three bits to describe one instant. Read red, yellow, green in that order. Write 1 for on and 0 for off. Red alone is 100.",
+      "make": "Use the guide to switch leds[0] on and off. Repeat at positions 1 and 2 in Wokwi. Ask a partner to call a player digit. Flash its matching light, then swap roles. A player saw 101 during a single flash. Which lights were on? What would you check in the code?",
+      "evidence": "All three calls light the right LED. Explain one choice using its list position. Individual evidence · Recover an unfamiliar image and give its width, height and pixel data size.",
       "status": "Project plan",
-      "link": "../../kits/#8-code"
+      "link": "../../kits/#8-code",
+      "plans": "../../kits/#lessons/8/1",
+      "practice": "../../kits/#practice/8/1",
+      "practice_title": "Make a tiny picture from lights",
+      "practice_learn": "A bitmap stores a grid of pixels. In this picture each pixel needs one bit. Use 1 for lit and 0 for dark.",
+      "practice_proof": "Recover an unfamiliar image and give its width, height and pixel data size.",
+      "codes": "ICT2 ICT3 ICT4 ICT5 DT6"
     },
     {
       "week": 2,
-      "title": "Remember the Lights · Show three flashes",
-      "learn": "A counted loop repeats the same instructions. A dark gap separates flashes. A random choice can repeat. The game has to save each choice as it happens.",
-      "make": "Type for turn in range(1, 4): then indent the light commands. Flash red three times, switching it off between flashes. Start order empty before the loop. Choose a position from 0 to 2 each turn. Save its player digit and flash that light.",
-      "evidence": "Temporarily print order after the loop. Its three digits match the lights you saw.",
-      "codes": "ICT2 ICT3 ICT4",
+      "title": "Remember the Lights · A pattern worth remembering",
+      "learn": "I can save the same three lights that my game flashes.",
+      "make": "Flash red three times. Start order empty before the loop. Pick one number from 0 to 2 per turn. Flash leds[number]. Add str(number + 1) to order each turn. Print order after the loop.",
+      "evidence": "All three printed digits match the lights in order, even when a colour repeats. Individual evidence · Show four correct codes, the total bits and a peak the slower recording missed.",
       "status": "Project plan",
-      "link": "../../kits/#8-code"
+      "link": "../../kits/#8-code",
+      "plans": "../../kits/#lessons/8/2",
+      "practice": "../../kits/#practice/8/2",
+      "practice_title": "Would a game sound disappear?",
+      "practice_learn": "To store sound, a computer measures a changing signal at regular times. Each measurement is a sample. Our tiny model has four levels.",
+      "practice_proof": "Show four correct codes, the total bits and a peak the slower recording missed.",
+      "codes": "ICT2 ICT3 ICT4 ICT5 DT6"
     },
     {
       "week": 3,
-      "title": "Remember the Lights · Let someone play",
-      "learn": "A comparison checks whether both pieces of text match exactly.",
-      "make": "Hide the printed answer. Ask for the player’s digits with input(). Compare their answer with order.",
-      "evidence": "A correct pattern wins. A different order loses, even when it uses the same colours. Individual check · Give the player four flashes. Show that the saved answer also has four digits and a three-digit guess fails.",
-      "codes": "ICT2 ICT3 ICT4",
+      "title": "Remember the Lights · Play without seeing the answer",
+      "learn": "I can compare a typed answer with the complete light pattern.",
+      "make": "Use input() after the flashes. Compare answer with order. Give a clear win or retry message. Play correctly once. Swap two different digits next time. Then give the player four flashes.",
+      "evidence": "A full match wins. A swapped answer loses. Three digits cannot win a four-flash round. Individual check · Give the player four flashes. Show that the saved answer also has four digits and a three-digit guess fails.",
       "status": "Project plan",
-      "link": "../../kits/#8-code"
+      "link": "../../kits/#8-code",
+      "plans": "../../kits/#lessons/8/3",
+      "codes": "ICT2 ICT3 DT6"
     },
     {
       "week": 4,
-      "title": "Press the Pattern · Read one button",
-      "learn": "A button with a pull-up reads 1 when released and 0 when pressed.    Sampling a button · A sample is one reading at one moment. Your Pico checks the button once, three seconds after the cue.    AI literacy · Generated code can look correct and still mishandle one case. A counterexample is one case that proves a claim wrong.",
-      "make": "Run the red button check in the Pico guide. Leave it alone once. Run again and hold red for the reading.    Try a quick tap in the first second. Then run again and hold the button until the reading. Why do the results differ?    AI says any tap counts. Your Pico reads the button at 3 seconds. Try tapping early, then holding across the reading.",
-      "evidence": "The first run shows 1. The held button gives 0.",
-      "codes": "ICT1 ICT2 ICT5 ICT7 DT2",
+      "title": "Press the Pattern · Catch a press at the right moment",
+      "learn": "I can read a Pico button and explain what 0 and 1 mean. Sampling a button · A sample is one reading at one moment. Your Pico checks the button once, three seconds after the cue. AI literacy · Generated code can look correct and still mishandle one case. A counterexample is one case that proves a claim wrong.",
+      "make": "Open the wired Pico button guide. Run the three-second red button check without pressing. Run again and hold red until the reading appears. Compare with a tap released too soon. Try a quick tap in the first second. Then run again and hold the button until the reading. Why do the results differ? AI says any tap counts. Your Pico reads the button at 3 seconds. Try tapping early, then holding across the reading.",
+      "evidence": "The released reading is 1. A held press gives 0. A tap can finish before the check.",
       "status": "Project plan",
-      "link": "../../kits/#8-make"
+      "link": "../../kits/#8-make",
+      "plans": "../../kits/#lessons/8/4",
+      "codes": "ICT2 ICT3 ICT4 ICT5 ICT8 DT6"
     },
     {
       "week": 5,
-      "title": "Press the Pattern · Give each turn a cue",
-      "learn": "The Pico reads the button once, three seconds after the message. The game compares the complete answer with the pattern after all three turns.",
-      "make": "At the prompt, hold red until Saved appears. Let go during the two-second pause. Repeat with yellow and green. Play the three flashes. Use the three button turns in place of typed input. Compare answer and order.",
-      "evidence": "Matching presses win. Missing a turn or swapping two different colours loses.",
-      "codes": "ICT1 ICT2 ICT5 ICT7 DT2",
+      "title": "Press the Pattern · Three presses to win",
+      "learn": "I can collect three button choices and compare them with the lights.",
+      "make": "Start answer empty before the loop. Use the guide to add yellow and green after red. Replace typed input with three button turns. Play once correctly, then miss a turn.",
+      "evidence": "The saved answer grows by one character each turn. A missed turn adds ? and loses.",
       "status": "Project plan",
-      "link": "../../kits/#8-make"
+      "link": "../../kits/#8-make",
+      "plans": "../../kits/#lessons/8/5",
+      "codes": "ICT2 ICT3 ICT4 ICT5 DT6"
     },
     {
       "week": 6,
-      "title": "Press the Pattern · Design for a visitor",
-      "learn": "Matching numbers help a player pair a light with its button.",
-      "make": "Try two layouts on card. Model the best in Tinkercad with three light holes, three button holes and a cable opening.",
-      "evidence": "A new player can pair all three controls with their lights without naming any colour. Individual check · Allow five seconds to choose each button. Keep the two-second release pause and show what happens on a missed turn.",
-      "codes": "ICT1 ICT2 ICT5 ICT7 DT2",
+      "title": "Press the Pattern · A case that works without colour",
+      "learn": "I can pair three buttons and lights using shape or number.",
+      "make": "Compare two card layouts. Model three light holes, three button holes and a cable opening. Try numbered controls with a visitor. Allow five seconds to choose and keep two to release.",
+      "evidence": "The visitor matches all three pairs. A missed five-second turn still saves a question mark. Individual check · Allow five seconds to choose each button. Keep the two-second release pause and show what happens on a missed turn. Individual evidence · Show the drawing, actual hole size, fit check and revised dimension. Point to your own part in the making.",
       "status": "Project plan",
-      "link": "../../kits/#8-make"
+      "link": "../../kits/#8-make",
+      "plans": "../../kits/#lessons/8/6",
+      "practice": "../../kits/#practice/8/6",
+      "practice_title": "Will the button fit the case?",
+      "practice_learn": "CAD is your computer drawing. CAM uses a machine to make the part. A real hole can differ from the drawing.",
+      "practice_proof": "Show the drawing, actual hole size, fit check and revised dimension. Point to your own part in the making.",
+      "codes": "ICT7 DT2 DT3 DT4 DT5"
     },
     {
       "week": 7,
-      "title": "Vault Run · Wake the vault",
-      "learn": "The white dome senses movement. The two silver circles measure distance.",
-      "make": "Run once without moving. Restart. Click the dome, then Simulate Motion within ten seconds.",
-      "evidence": "No movement leaves the vault asleep. A wave starts Turn 1.",
-      "codes": "ICT2 ICT3 ICT5 ICT6",
+      "title": "Vault Run · Wake the vault with a wave",
+      "learn": "I can use a motion reading to decide whether a game starts.",
+      "make": "Open Wokwi Pico. Replace diagram.json and main.py with the Vault Run files. Start without moving. Restart. Click the dome, then Simulate Motion within ten seconds. Compare both messages.",
+      "evidence": "No motion leaves the vault asleep. A wave before the check starts Turn 1.",
       "status": "Project plan",
-      "link": "../../kits/#8-sensors"
+      "link": "../../kits/#8-sensors",
+      "plans": "../../kits/#lessons/8/7",
+      "codes": "ICT2 ICT4 ICT5 DT6"
     },
     {
       "week": 8,
-      "title": "Vault Run · Learn the moves",
-      "learn": "A threshold is the number that separates two groups. Here, below 100 cm is N for near. The rest is F for far.    Boundary tests · A boundary is where a rule changes its answer. Test a value just below it, exactly on it and just above it.",
-      "make": "Click the two silver circles. Slide to about 40 cm, then 180 cm, then 40 cm. Wait for each Saved message before moving.    The vault uses cm < 100 for near. Predict the letters for 99, 100 and 101 cm. Check the distances printed in the terminal.",
-      "evidence": "The terminal shows NFN. The small light on the Pico comes on.",
-      "codes": "ICT2 ICT3 ICT5 ICT6",
+      "title": "Vault Run · Near, far, near",
+      "learn": "I can turn a measured distance into a letter using a threshold. Boundary tests · A boundary is where a rule changes its answer. Test a value just below it, exactly on it and just above it.",
+      "make": "Wake the vault. Select the two silver circles. Set 40 cm and wait seven seconds for Saved. Set 180 cm, then 40 cm. Wait for Saved before changing each time. Try a boundary value next. The vault uses cm < 100 for near. Predict the letters for 99, 100 and 101 cm. Check the distances printed in the terminal.",
+      "evidence": "The first pattern shows NFN and lights the Pico LED. Use the printed cm to check each letter.",
       "status": "Project plan",
-      "link": "../../kits/#8-sensors"
+      "link": "../../kits/#8-sensors",
+      "plans": "../../kits/#lessons/8/8",
+      "codes": "ICT2 ICT3 ICT4 ICT5 ICT6 DT6"
     },
     {
       "week": 9,
-      "title": "Vault Run · Hide your own combination",
-      "learn": "The same letters in a different order make a different key.",
-      "make": "Change secret to another three-letter pattern. Give your partner a clue. Try a wrong order before the right one. Chart three trials in a spreadsheet. Label the units and check one total by hand.",
-      "evidence": "Only the correct order opens the vault. Stop and start to play again. Individual check · Move the dividing line to 150 cm. Show a distance that now earns a different letter and one that stays the same.",
-      "codes": "ICT2 ICT3 ICT5 ICT6",
+      "title": "Vault Run · Make a new vault combination",
+      "learn": "I can check a secret pattern and chart three attempts.",
+      "make": "Make a new three-letter key using both letters. Give a clue. Try a wrong order and a right one. Chart matching positions out of three for three runs. Check one by hand. Try limit 150.",
+      "evidence": "Only three matches open the vault. At 150 cm as the limit, 120 changes letter and 180 does not. Individual check · Move the dividing line to 150 cm. Show a distance that now earns a different letter and one that stays the same. Individual evidence · Show which attempts appear before and after the correction.",
       "status": "Project plan",
-      "link": "../../kits/#8-sensors"
+      "link": "../../kits/#8-sensors",
+      "plans": "../../kits/#lessons/8/9",
+      "practice": "../../kits/#practice/8/9",
+      "practice_title": "Which vault attempts count?",
+      "practice_learn": "A filter shows selected records. Validation limits what you can enter. A missing reading and a real score of zero mean different things.",
+      "practice_proof": "Show which attempts appear before and after the correction.",
+      "codes": "ICT2 ICT3 ICT6 DT6"
     },
     {
       "week": 10,
-      "title": "Quiz Boss · Meet the boss",
-      "learn": "The top line asks a question. The bottom line gives choices A, B and C.",
-      "make": "Start the game. Hold one button until the screen shows your result. Release it before the next question.",
-      "evidence": "A correct choice takes one life from the boss. A wrong or missed choice costs your team one life.",
-      "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
+      "title": "Quiz Boss takes a hit",
+      "learn": "I can use a timed button choice to update a game’s lives.",
+      "make": "Load the Quiz Boss diagram and main.py in Wokwi Pico. Run and hold B on the first question. Restart. Give a wrong first answer. Compare the score and both life totals with the first run.",
+      "evidence": "A correct answer costs the boss a life and earns one point. A wrong answer costs the team a life. Individual evidence · Match a question, its choices and its key in the Pico quiz.",
       "status": "Project plan",
-      "link": "../../kits/#8-quiz"
+      "link": "../../kits/#8-quiz",
+      "plans": "../../kits/#lessons/8/10",
+      "practice": "../../kits/#practice/8/10",
+      "practice_title": "A question and its key",
+      "practice_learn": "A list keeps items in order. Python uses position 0 for the first item. The same position must point to a question and its correct answer.",
+      "practice_proof": "Match a question, its choices and its key in the Pico quiz.",
+      "codes": "ICT2 ICT3 ICT5 DT6"
     },
     {
       "week": 11,
-      "title": "Quiz Boss · Write your own round",
-      "learn": "Matching list positions keep each question, its choices and its correct letter together.    Calling a function · A function is a named set of instructions you can reuse. In Quiz Boss, show(top, bottom) puts two lines on the screen.",
-      "make": "Replace the first question and its options. Update the first letter in keys. Keep each display line within 16 characters.    Find show(questions[i], choices[i]). If the choices appeared above the question, which two inputs would you swap back?",
-      "evidence": "Ask a partner to play. Try a wrong choice and the correct one on separate runs.",
-      "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
+      "title": "Quiz Boss · Write a Quiz Boss round",
+      "learn": "I can keep a question, its choices and its key at matching list positions. Calling a function · A function is a named set of instructions you can reuse. In Quiz Boss, show(top, bottom) puts two lines on the screen.",
+      "make": "Replace the first question, choices and key. Keep each LCD row within 16 characters. Ask a partner to try a wrong choice and the correct one on separate runs. Watch both life totals. Find show(questions[i], choices[i]). If the choices appeared above the question, which two inputs would you swap back?",
+      "evidence": "The LCD shows all choices. Only the saved correct letter gives a point for the new question. Individual evidence · Show a call on an unfamiliar question. Explain why the game adds the point only once.",
       "status": "Project plan",
-      "link": "../../kits/#8-quiz"
+      "link": "../../kits/#8-quiz",
+      "plans": "../../kits/#lessons/8/11",
+      "practice": "../../kits/#practice/8/11",
+      "practice_title": "Write your own scoring function",
+      "practice_learn": "def names a reusable job. The words in brackets are inputs. return sends the result back to the line that called the function.",
+      "practice_proof": "Show a call on an unfamiliar question. Explain why the game adds the point only once.",
+      "codes": "ICT2 ICT3 ICT5 DT6"
     },
     {
       "week": 12,
-      "title": "Quiz Boss · Check a fair finish",
-      "learn": "A game can stop early when one side has no lives left.",
-      "make": "Try a turn with no button held. Restart and answer the first two questions correctly. Restart for another team.",
-      "evidence": "No press earns no point. Two wins end the match before question three. A restart restores both lives. Individual check · Swap two choices in one question. Move its correct letter as well. Show why the old button now loses a life.    Individual AI check · A point on the buzzer. Traces both rules, identifies a wrongly scored case and uses a new limit to test the repair.",
-      "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
+      "title": "Quiz Boss · A fair finish for Quiz Boss",
+      "learn": "I can end the game when one side runs out of lives.",
+      "make": "Miss the first turn. Restart and answer the first two correctly. Restart for a new team. Swap two options including the right one. Change the key. Compare the old and new buttons.",
+      "evidence": "A miss costs a life. Two right answers end play early. Restart restores both sides to two lives. Individual check · Swap two choices in one question. Move its correct letter as well. Show why the old button now loses a life. Individual AI check · A point on the buzzer. Traces both rules, identifies a wrongly scored case and uses a new limit to test the repair.",
       "status": "Project plan",
-      "link": "../../kits/#8-quiz"
+      "link": "../../kits/#8-quiz",
+      "plans": "../../kits/#lessons/8/12",
+      "codes": "ICT2 ICT3 ICT5 ICT8 DT6"
     },
     {
       "week": 13,
-      "title": "Create. Code. Change. · Find a need",
-      "learn": "A Sustainable Development Goal (SDG) is a change people around the world are working towards.",
-      "make": "Pick one UN goal. Ask someone what gets in their way. Sketch the moment your app could help. Keep the first sketch. Leave real names and school data out of prompts.",
-      "evidence": "Name the user, the difficulty and what should change.",
-      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "title": "Create. Code. Change. · Whose problem is it?",
+      "learn": "I can connect a real need to one UN goal.",
+      "make": "Pick one UN goal. Ask a possible user what they find difficult. Sketch the moment. Ask a second person what you missed. Correct one assumption and leave names out.",
+      "evidence": "A specific user, an observed difficulty and a plausible link to one goal.",
       "status": "Project plan",
-      "link": "../../kits/#8-sprint"
+      "link": "../../kits/#8-sprint",
+      "plans": "../../kits/#lessons/8/13",
+      "codes": "ICT8 DT1"
     },
     {
       "week": 14,
-      "title": "Create. Code. Change. · Choose an idea",
-      "learn": "Five quick sketches help you see different ways to solve the same problem.    AI literacy · A design can be biased towards the people whose needs were considered first.",
-      "make": "Draw five ideas. Make one wild. Pick three. Say one strength and one drawback of each, then choose. Keep the alternatives and explain why one fits the user best.    An app gives different feedback using green and red alone. How could a player use it without colour?",
-      "evidence": "Show the action a user will take and the result they should see.",
-      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "title": "Create. Code. Change. · Five ideas, one decision",
+      "learn": "I can compare ideas against a user need. AI literacy · A design can be biased towards the people whose needs were considered first.",
+      "make": "Draw five possible solutions, including one wild idea. Select your best three. Compare one strength and one drawback per finalist. Act out the winning idea with a partner. An app gives different feedback using green and red alone. How could a player use it without colour?",
+      "evidence": "Three alternatives compared against the same need. Each person can defend the choice.",
       "status": "Project plan",
-      "link": "../../kits/#8-sprint"
+      "link": "../../kits/#8-sprint",
+      "plans": "../../kits/#lessons/8/14",
+      "codes": "ICT8 DT2"
     },
     {
       "week": 15,
-      "title": "Create. Code. Change. · Build and improve",
-      "learn": "A prototype lets someone try the important part of your idea.",
-      "make": "In Canva, select Code. Describe your idea. Let a partner try it without hints. Fix one problem and repeat the test. Try a case the first design missed and compare it with your own rule.",
-      "evidence": "Use invented data. Keep the first attempt and the improved version.",
-      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "title": "Create. Code. Change. · Make a working Canva app",
+      "learn": "I can turn my sketch into an app and check its behaviour.",
+      "make": "Write your own prompt. Specify the user, action, appearance and one extra. Use fictional data. Ask someone to try it unaided. Change one issue in Canva Code and repeat the same test.",
+      "evidence": "A working interaction plus evidence that the revised version was checked. Individual evidence · Demonstrate the two routes before and after the change. Explain the decision you made.",
       "status": "Project plan",
-      "link": "../../kits/#8-sprint"
+      "link": "../../kits/#8-sprint",
+      "plans": "../../kits/#lessons/8/15",
+      "practice": "../../kits/#practice/8/15",
+      "practice_title": "Who gets stuck?",
+      "practice_learn": "A generated app can follow the wrong rule. A test needs an expected result before you run it.",
+      "practice_proof": "Demonstrate the two routes before and after the change. Explain the decision you made.",
+      "codes": "ICT1 ICT7 ICT8"
     },
     {
       "week": 16,
-      "title": "Create. Code. Change. · Show your entry",
-      "learn": "The app is only part of the story. Your choices matter too.",
-      "make": "Demo the app in class. Show your sketches, the test and your change. Give your teacher the project pack with an app preview.",
-      "evidence": "Each person explains one decision with AI closed. Ask your teacher before sharing. Individual check · Act out a replay after one answer. Decide what to keep and what to clear. Explain why.    Individual AI check · Is replay fair?. Separates finishing from access, compares controls and proposes a test for a new fault.",
-      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "title": "Create. Code. Change. · Present the entry",
+      "learn": "I can show what improved and defend one choice without AI.",
+      "make": "Assemble the goal, five sketches, comparison, test and app preview in one project pack. Run a class demo. Each member answers one question. Have the teacher check the link before sharing.",
+      "evidence": "The user can complete the action. Each student explains a decision and its evidence. Individual check · Change one condition without AI. Show what should change and what must stay the same. Defend both results. Individual AI check · Is replay fair? Separates finishing from access, compares controls and proposes a test for a new fault.",
       "status": "Project plan",
-      "link": "../../kits/#8-sprint"
+      "link": "../../kits/#8-sprint",
+      "plans": "../../kits/#lessons/8/16",
+      "codes": "ICT1 ICT7 ICT8"
     },
     {
       "week": 17,
-      "title": "Find a pattern worth investigating",
+      "title": "Design a working invention · Find a pattern worth investigating",
       "learn": "I can distinguish a repeated need from an isolated event.",
       "make": "Explore Humans, Animals and Nature. Pick one issue. Record the event, setting and who is affected. Compare two observations or reports. Look for an occasion when the difficulty did not arise.",
-      "evidence": "Show a pattern worth checking, an exception or gap and a reason this need matters.",
-      "codes": "DT1",
+      "evidence": "Show a pattern worth checking, an exception or gap and a reason this need matters. Individual evidence · Show the need, your first question and the next check. Explain why this question comes first.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/17",
+      "practice": "../../kits/#practice/8/17",
+      "practice_title": "What should we find out first?",
+      "practice_learn": "An observation tells you what happened. A possible cause is a guess until you check it.",
+      "practice_proof": "Show the need, your first question and the next check. Explain why this question comes first.",
+      "codes": "DT1"
     },
     {
       "week": 18,
-      "title": "Check the story behind the data",
+      "title": "Design a working invention · Check the story behind the data",
       "learn": "I can compare a local account with a credible source.",
       "make": "Ask a user or informed adult about the last incident. Use an existing account if needed. Compare the account with a named source. Identify a mismatch in place, timing or conditions.",
-      "evidence": "Show one supported claim and one uncertainty that changes what you plan to investigate.",
-      "codes": "DT1",
+      "evidence": "Show one supported claim and one uncertainty that changes what you plan to investigate. Individual evidence · Point to both sources, a changed feature and the part of your brief it influenced.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/18",
+      "practice": "../../kits/#practice/8/18",
+      "practice_title": "What have other designers tried?",
+      "practice_learn": "An existing product can show you what a designer solved and what still gets in the way.",
+      "practice_proof": "Point to both sources, a changed feature and the part of your brief it influenced.",
+      "codes": "DT1"
     },
     {
       "week": 19,
-      "title": "Set a rule for success",
+      "title": "Design a working invention · Set a rule for success",
       "learn": "I can set a measurable target and define an unsuccessful trial.",
       "make": "Name the user and need. Set a target with units or a count, plus a cost, time or size limit. Give a partner a pass, a near miss and an incomplete trial. Revise any rule they read differently.",
-      "evidence": "Show how to judge the result at the limit and what to do if the evidence is missing.",
-      "codes": "DT1 DT5",
+      "evidence": "Show how to judge the result at the limit and what to do if the evidence is missing. Individual evidence · Keep the list beside your design. Match each target to a test and a clear pass rule.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/19",
+      "practice": "../../kits/#practice/8/19",
+      "practice_title": "How will you know it works?",
+      "practice_learn": "A specification is a short list of things the invention must do. Give each point a test.",
+      "practice_proof": "Keep the list beside your design. Match each target to a test and a clear pass rule.",
+      "codes": "DT1 DT5"
     },
     {
       "week": 20,
-      "title": "Choose between three approaches",
+      "title": "Design a working invention · Choose between three approaches",
       "learn": "I can weigh a benefit against a cost when choosing a design.",
       "make": "Sketch three distinct approaches. Mark how each would help and what it needs to work. Compare all three against the same target and constraint. Remove one resource and reconsider.",
-      "evidence": "Show your choice, a drawback and one condition under which you would choose differently.",
-      "codes": "DT2",
+      "evidence": "Show your choice, a drawback and one condition under which you would choose differently. Individual evidence · Show three different approaches, your choice and one reason linked to the specification.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/20",
+      "practice": "../../kits/#practice/8/20",
+      "practice_title": "Which of your ideas deserves a trial?",
+      "practice_learn": "A different idea changes how the problem is solved. Try changing the action, the shape or the way it gives information.",
+      "practice_proof": "Show three different approaches, your choice and one reason linked to the specification.",
+      "codes": "DT2"
     },
     {
       "week": 21,
-      "title": "Plan the build and the baseline",
+      "title": "Design a working invention · Plan the build and the baseline",
       "learn": "I can record a repeatable comparison before building.",
       "make": "Label a design with parts, connections and one changing factor. Plan how to test the current method. Run three baseline trials. Give a partner the method to repeat. Resolve any difference in procedure.",
-      "evidence": "Show a labelled plan, repeatable steps, results with units and a rule for failed trials.",
-      "codes": "DT2 DT3 DT5",
+      "evidence": "Show a labelled plan, repeatable steps, results with units and a rule for failed trials. Individual evidence · Show your labelled design, one calculation, your build order and three starting results using the current method.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/21",
+      "practice": "../../kits/#practice/8/21",
+      "practice_title": "Could a teammate follow your plan?",
+      "practice_learn": "A plan shows what to make, how big it must be, what you need and what to do first.",
+      "practice_proof": "Show your labelled design, one calculation, your build order and three starting results using the current method.",
+      "codes": "ICT6 DT2 DT3 DT5"
     },
     {
       "week": 22,
-      "title": "Build and challenge one function",
+      "title": "Design a working invention · Build and challenge one function",
       "learn": "I can check one response to normal, borderline and missing inputs.",
       "make": "Build one function. Show the input, the rule and the response using a mechanism or simple code. Try a normal input, one at the limit and a missing input. Compare actual and predicted responses.",
-      "evidence": "Show three cases. A missing input cannot silently produce a convincing success.",
-      "codes": "DT3 DT4",
+      "evidence": "Show three cases. A missing input cannot silently produce a convincing success. Individual evidence · Show the part you made, the planned result and the result you actually got.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/22",
+      "practice": "../../kits/#practice/8/22",
+      "practice_title": "Make the most important part first",
+      "practice_learn": "A prototype lets you check one part before you spend time on the whole design.",
+      "practice_proof": "Show the part you made, the planned result and the result you actually got.",
+      "codes": "DT3 DT4"
     },
     {
       "week": 23,
-      "title": "Connect, run and reset",
-      "learn": "I can trace a result through a complete working prototype.    AI literacy · AI might summarise only successful attempts if those are the only times recorded.",
-      "make": "Join your parts. Follow one action from the start to the result. Label the information passed on. Run two different cases in succession. Have another operator reset and repeat in reverse order.    Three people start. One finishes in 6 seconds and two give up. What is missing from “Average time 6 seconds”?",
-      "evidence": "Show where each part gets its input and that a fresh trial is free of the previous result.",
-      "codes": "DT3 DT4 DT6",
+      "title": "Design a working invention · Connect, run and reset",
+      "learn": "I can trace a result through a complete working prototype. AI literacy · AI might summarise only successful attempts if those are the only times recorded.",
+      "make": "Join your parts. Follow one action from the start to the result. Label the information passed on. Run two different cases in succession. Have another operator reset and repeat in reverse order. Three people start. One finishes in 6 seconds and two give up. What is missing from “Average time 6 seconds”?",
+      "evidence": "Show where each part gets its input and that a fresh trial is free of the previous result. Individual evidence · Show the first plan, what you built and a check that supports your decision.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/23",
+      "practice": "../../kits/#practice/8/23",
+      "practice_title": "Where did the build change?",
+      "practice_learn": "A change needs a reason. Keep the first plan visible so you can show what you actually did.",
+      "practice_proof": "Show the first plan, what you built and a check that supports your decision.",
+      "codes": "ICT8 DT3 DT4"
     },
     {
       "week": 24,
-      "title": "Test the claim under fair conditions",
+      "title": "Design a working invention · Test the claim under fair conditions",
       "learn": "I can compare repeated results and account for an unusual trial.",
       "make": "Repeat the baseline task with your model at least three times. Keep all conditions matched. Compare typical results and target hits. Recheck a surprising trial without erasing it.",
-      "evidence": "Show both sets of results, successes out of valid trials and a separate count of failed tests.",
-      "codes": "DT5",
+      "evidence": "Show both sets of results, successes out of valid trials and a separate count of failed tests. Individual evidence · Show three matched pairs and one clear decision about your target.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/24",
+      "practice": "../../kits/#practice/8/24",
+      "practice_title": "Make the comparison fair",
+      "practice_learn": "Your baseline is the result before the invention. Use the same task and measure to find out what changed.",
+      "practice_proof": "Show three matched pairs and one clear decision about your target.",
+      "codes": "ICT6 DT5"
     },
     {
       "week": 25,
-      "title": "Find the person or case we missed",
+      "title": "Design a working invention · Find the person or case we missed",
       "learn": "I can identify a barrier using user feedback and a difficult case.",
       "make": "Watch a fresh user or informed adult try the prototype unaided. Ask where they felt unsure. Vary one condition that might exclude a user or hide a fault. Compare it with the original case.",
-      "evidence": "Show an observed barrier, the evidence for it and which user or situation it affects.",
-      "codes": "DT1 DT5",
+      "evidence": "Show an observed barrier, the evidence for it and which user or situation it affects. Individual evidence · Show the action, the feedback and a design choice it affected. Leave names out.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/25",
+      "practice": "../../kits/#practice/8/25",
+      "practice_title": "Let another person take the lead",
+      "practice_learn": "Watching a first attempt can reveal a problem that the person who built it no longer notices.",
+      "practice_proof": "Show the action, the feedback and a design choice it affected. Leave names out.",
+      "codes": "ICT8 DT1 DT5"
     },
     {
       "week": 26,
-      "title": "Improve without hiding a new fault",
+      "title": "Design a working invention · Improve without hiding a new fault",
       "learn": "I can test a revision against the target and an earlier success.",
       "make": "Change one feature linked to a recorded problem. Keep the earlier version or a labelled record. Repeat matched trials. Recheck the difficult case and an earlier success. Decide which version wins.",
-      "evidence": "Show both results, a side effect you checked and a reason to keep or undo the change.    Individual AI check · The missing attempts. Accounts for missing finishes, considers access and distinguishes assisted trials.",
-      "codes": "DT3 DT5",
+      "evidence": "Show both results, a side effect you checked and a reason to keep or undo the change. Individual AI check · The missing attempts. Accounts for missing finishes, considers access and distinguishes assisted trials. Individual evidence · Show the earlier version, the change you made and the matching results after it.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/26",
+      "practice": "../../kits/#practice/8/26",
+      "practice_title": "Did the change solve the problem?",
+      "practice_learn": "A useful revision tackles a specific fault. Keeping the earlier version lets you check the difference.",
+      "practice_proof": "Show the earlier version, the change you made and the matching results after it.",
+      "codes": "ICT6 ICT8 DT3 DT5"
     },
     {
       "week": 27,
-      "title": "Prepare a pitch that survives questions",
+      "title": "Design a working invention · Prepare a pitch that survives questions",
       "learn": "I can defend a recommendation using a comparison and its limits.",
       "make": "Build a short pitch around a need, one choice, a working demonstration and a labelled comparison. Ask another team to challenge one claim. Revise it and prepare a backup if the live test fails.",
-      "evidence": "Show actual and expected results separately. Credit advice and name an unresolved question.",
-      "codes": "DT2 DT5",
+      "evidence": "Show actual and expected results separately. Credit advice and name an unresolved question. Individual evidence · Show a decision for each target, the effect on a user and one realistic next test.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/27",
+      "practice": "../../kits/#practice/8/27",
+      "practice_title": "What can you honestly claim?",
+      "practice_learn": "An evaluation compares the finished invention with the tests you set before building it.",
+      "practice_proof": "Show a decision for each target, the effect on a user and one realistic next test.",
+      "codes": "ICT1 ICT6 DT2 DT5"
     },
     {
       "week": 28,
-      "title": "Tech for Change science fair",
+      "title": "Design a working invention · Tech for Change science fair",
       "learn": "I can defend a design decision and its limits in an unfamiliar case.",
       "make": "Run the exhibit. Each maker defends one decision using a trial, a change and a limitation. Try the visitor’s case or explain how to model it. Hand over results and a proposed next test.",
-      "evidence": "Show the partner what works, where it could fail and the next check needed before wider use. Individual check · Try a missing reading or an unexpected action. Explain what your design should do.",
-      "codes": "DT5",
+      "evidence": "Show the partner what works, where it could fail and the next check needed before wider use. Individual check · Try a missing reading or an unexpected action. Explain what your design should do. Individual evidence · Show your contribution, the new case, one limitation and your advice to the partner.",
       "status": "Project plan",
-      "link": "../../kits/#8-fair"
+      "link": "../../kits/#8-fair",
+      "plans": "../../kits/#lessons/8/28",
+      "practice": "../../kits/#practice/8/28",
+      "practice_title": "Would you recommend your invention?",
+      "practice_learn": "A fair demonstration connects a need, a working feature and a result. Say what you still need to learn.",
+      "practice_proof": "Show your contribution, the new case, one limitation and your advice to the partner.",
+      "codes": "DT5"
     },
     {
       "week": 29,
-      "title": "Animal Track Decoder · Meet the visitors",
-      "learn": "Launch a distinct exhibition brief across Humans, Animals and Nature; investigate visitor needs.",
-      "make": "Animals · A wildlife club wants a pocket quiz that helps families recognise three animal tracks.",
-      "evidence": "A visitor need and a test.",
-      "codes": "DT1",
+      "title": "Animal Track Decoder · Which animal left this track?",
+      "learn": "I can use a trusted wildlife guide to design a visitor task.",
+      "make": "Choose duck, deer and fox tracks. Draw numbered cards and check the details with the guide. Give a visitor one card. Ask which feature helped them decide and what was unclear.",
+      "evidence": "You can show your source, a feature and a visitor need that will shape the quiz. Individual evidence · Show the editable shapes, exported image and a readable credit.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/29",
+      "practice": "../../kits/#practice/8/29",
+      "practice_title": "Make a track card you can share",
+      "practice_learn": "A bitmap is made of pixels. A vector drawing uses shapes that scale cleanly. Credit tells people who made an image. Permission tells you how it may be used.",
+      "practice_proof": "Show the editable shapes, exported image and a readable credit.",
+      "codes": "ICT1 ICT7 ICT8 DT1"
     },
     {
       "week": 30,
-      "title": "Animal Track Decoder · Compare two layouts",
-      "learn": "Compare concepts and trial the interaction, labels and physical design.",
-      "make": "Compare two ways a first-time visitor could start. Check labels, reach and contrast.",
-      "evidence": "A justified layout choice.",
-      "codes": "DT2 DT5",
+      "title": "Animal Track Decoder · Three buttons visitors can find",
+      "learn": "I can compare two layouts for matching a card to a Pico button.",
+      "make": "Mock up a row and a triangle on card. Keep animal names, numbers and contrast the same. Ask visitors to find the start cue, reach each control and point to its matching LED.",
+      "evidence": "Your layout choice uses an observed hesitation or reach issue from the two trials. Individual evidence · Draw an arrow each way. Label the devices, the request and a checked reply.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/30",
+      "practice": "../../kits/#practice/8/30",
+      "practice_title": "Can two screens share a clue?",
+      "practice_learn": "A network links devices. A client requests data and a server replies. A protocol is an agreed way to send and read messages.",
+      "practice_proof": "Draw an arrow each way. Label the devices, the request and a checked reply.",
+      "codes": "ICT5 ICT7 DT2 DT5"
     },
     {
       "week": 31,
-      "title": "Animal Track Decoder · Make the exhibit",
-      "learn": "A list keeps answers in order. Card 1 uses the first answer, at position 0.",
-      "make": "Find duck, deer and fox tracks in a wildlife guide. Draw and number the cards. Give each animal a Pico button.",
-      "evidence": "Show the card number on screen. For each card, the right button lights its LED and a wrong answer gives a retry.",
-      "codes": "DT3 DT4 DT6",
+      "title": "Animal Track Decoder · Give each track a button",
+      "learn": "I can look up a numbered card in a Python list and check the button.",
+      "make": "Adapt the Pico check. Print the card number and compare the choice with answers[card - 1]. Try every card. Light the matching LED for a correct press. Retry the same card after a miss.",
+      "evidence": "All three printed numbers lead to their own answers. A miss cannot advance the card. Individual evidence · Trace one button to the correct light and the card number. Explain the connection you chose.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/31",
+      "practice": "../../kits/#practice/8/31",
+      "practice_title": "Can the host see the answer?",
+      "practice_learn": "The Pico can signal with lights. A computer also needs a data connection to show the printed card number.",
+      "practice_proof": "Trace one button to the correct light and the card number. Explain the connection you chose.",
+      "codes": "ICT2 ICT3 ICT4 ICT5 DT6"
     },
     {
       "week": 32,
-      "title": "Animal Track Decoder · Rehearse and reset",
-      "learn": "A list keeps answers in order. Card 1 uses the first answer, at position 0.",
-      "make": "Run two independent turns. Check the reset and ask a visitor what was unclear.",
-      "evidence": "An improvement after an unprompted trial.",
-      "codes": "DT5",
+      "title": "Animal Track Decoder · Reset the track quiz",
+      "learn": "I can clear the last player’s feedback and return to the first card.",
+      "make": "Add a clear restart cue. Give two visitors separate turns without coaching. Quit after a wrong answer and restart. Improve one unclear instruction and test again.",
+      "evidence": "A new visitor sees the first card with all old feedback cleared after either ending.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/32",
+      "codes": "ICT2 ICT3 ICT5 DT5 DT6"
     },
     {
       "week": 33,
-      "title": "Animal Track Decoder · Week 1 · Test the clues",
-      "learn": "Using a number and a name helps visitors who cannot rely on colour.    Searching or looking up · A linear search checks items one by one. An index takes you straight to a known list position.",
-      "make": "Label the buttons. Try the cards in order, then mix them up. Ask a visitor to point out the clue in a track.    Card 3 is now first in the pile. Compare searching the cards for number 3 with looking up its answer in the original list. What stays the same?",
-      "evidence": "The correct animal stays the same when you move a card. The visitor can explain one distinguishing feature.",
-      "codes": "ENT1 ENT4",
+      "title": "Animal Track Decoder · Can players recognise a shuffled track?",
+      "learn": "I can check that a shuffled card still leads to the right answer. Searching or looking up · A linear search checks items one by one. An index takes you straight to a known list position.",
+      "make": "Label each button with a number and animal. Try cards in order, then rearrange them. Ask a visitor to point to a track feature. Try again with the button colours covered. Card 3 is now first in the pile. Compare searching the cards for number 3 with looking up its answer in the original list. What stays the same?",
+      "evidence": "The same printed card gives the same answer wherever it appears. A visitor explains a clue. Individual evidence · Show the two search lengths and the cost of ordering the cards.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/33",
+      "practice": "../../kits/#practice/8/33",
+      "practice_title": "Find a missing track card",
+      "practice_learn": "A linear search checks one item at a time. Bubble sort compares neighbours and swaps them if the larger number is on the left.",
+      "practice_proof": "Show the two search lengths and the cost of ordering the cards.",
+      "codes": "ICT3 ENT1 ENT4"
     },
     {
       "week": 34,
-      "title": "Animal Track Decoder · Week 2 · Price a set",
-      "learn": "Printing one set costs 2 pretend tokens. A visitor offers 5. The reusable display costs 9 once.",
-      "make": "Lay out the tokens for one set. Find how many sets cover the display. Agree which animal project would benefit.",
-      "evidence": "Each set leaves 3 tokens towards the display. Three sets cover it. The fourth leaves 3 for the project.",
-      "codes": "ENT2",
+      "title": "Animal Track Decoder · What pays for the track display?",
+      "learn": "I can separate printing costs per set from a one-off display cost.",
+      "make": "Choose an animal project. Model each set printed on request using pretend tokens. Compare two, three and four sets. Keep the quiz free and count only sets taken.",
+      "evidence": "Three sets cover the display exactly. A fourth leaves three tokens for the project.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/34",
+      "codes": "ICT6 ENT2"
     },
     {
       "week": 35,
-      "title": "Animal Track Decoder · Week 3 · Run the stall",
-      "learn": "Every set you print costs tokens, even if nobody takes it.",
-      "make": "Model a batch of five sets. Swap quiz host and stock keeper halfway. Let everyone play free. Count sets taken and sets left.",
-      "evidence": "Taken plus left equals five. Your pot holds 5 tokens per set taken.",
-      "codes": "ENT1 ENT3 ENT4",
+      "title": "Animal Track Decoder · Run the five-set stall",
+      "learn": "I can check stock and takings while keeping the quiz free.",
+      "make": "Prepare five sets. Swap host and stock keeper midway. Count free games and sets taken. Compare sets left with sets taken. Count the pot and investigate any mismatch.",
+      "evidence": "Taken plus left equals five. The pot contains five tokens per set taken.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/35",
+      "codes": "ICT6 ENT1 ENT2 ENT3 ENT4"
     },
     {
       "week": 36,
-      "title": "Animal Track Decoder · Week 4 · Check the batch",
-      "learn": "The batch cost is 10 tokens for printing plus 9 for the display.",
-      "make": "Subtract 19 from the pot. Compare your result with printing only when someone asks. Choose a method for next time.",
-      "evidence": "Your practice report shows the balance and how many unused sets each method leaves.",
-      "codes": "ENT2 ENT3 ENT4 DT5",
+      "title": "Animal Track Decoder · Batch or print on request?",
+      "learn": "I can compare two production methods using actual demand.",
+      "make": "Subtract 19 from your practice pot. Compare with printing only the sets people took. Try the same comparison if all five are taken. Recommend a method and justify it.",
+      "evidence": "Both balances and unused sets are shown. The choice considers cost and visitor waiting time. Individual check · Swap two animals on the button labels. Fix the stored answers and demonstrate a correct and incorrect press for both affected cards.",
       "status": "Project plan",
-      "link": "../../kits/#8-show"
+      "link": "../../kits/#8-show",
+      "plans": "../../kits/#lessons/8/36",
+      "codes": "ICT6 DT5 ENT2 ENT3 ENT4"
     }
   ],
   "goals": [
     [
       "ICT1",
       "Digital workflow",
-      "Versioned code/data/models, sources, exports and responsible sharing.",
-      "W4, 5, 6, 10, 11, 12, 13, 14, 15, 16",
-      "An organised, usable portfolio with ownership and credits."
+      "Organise an app submission and keep an editable original alongside an exported graphic.",
+      "W15–16, 27, 29",
+      "Open the track drawing, edit one shape and show the exported version and credit."
     ],
     [
       "ICT2",
       "Programming",
-      "Python/MicroPython variables, types, selection, loops, lists/dictionaries, functions, parameters and returns.",
-      "W1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12",
-      "Independent function change and tested program/controller."
+      "Use MicroPython lists, counted loops, comparisons and functions with inputs and return values.",
+      "W1–5, 7–12, 31–32",
+      "Write and call a scoring function. Try a correct choice, a wrong choice and a missed turn."
     ],
     [
       "ICT3",
       "Algorithms and models",
-      "Trace, decompose, compare searches/sorts, check assumptions and debug systematically.",
-      "W1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16",
-      "Algorithm comparison and a justified test/model correction."
+      "Trace a threshold and a score. Compare direct lookup, linear search and bubble sort.",
+      "W1–5, 8–12, 31–33",
+      "Trace the swaps and count every comparison. Explain when sorting costs more work than a search."
     ],
     [
       "ICT4",
       "Systems and representation",
-      "Binary, text/image data; CPU/RAM/storage; microcontroller versus a Linux single-board computer.",
-      "W1, 2, 3",
-      "Data-size explanation and a correct system comparison."
+      "Encode a one-bit image. Sample a changing sound and a button. Compare power and data connections.",
+      "W1–2, 4–5, 7–8, 31",
+      "Recover a bitmap and calculate its pixel data size. Identify a peak missed at a lower sampling rate."
     ],
     [
       "ICT5",
       "Networks and interfaces",
-      "GPIO, sensors, networks, clients/servers, messages/JSON and offline/failure behaviour.",
-      "W4, 5, 6, 7, 8, 9, 10, 11, 12",
-      "Interface/system diagram and an interpreted record with honest status."
+      "Read Pico inputs and control outputs. In W30, act out a client request and a server reply.",
+      "W1–2, 4–5, 7–8, 10–12, 30–32",
+      "Show the pin response. Separately draw the request and reply and handle a missing or incorrect card."
     ],
     [
       "ICT6",
       "Data and analysis",
-      "Fields, types, keys, validation/verification, linked records, simple queries/lookups, formulas and charts.",
-      "W7, 8, 9, 13, 14, 15, 16",
-      "Checked records, query/lookup and spreadsheet conclusion."
+      "Validate data, filter records and update a chart. Compare trial results and costs.",
+      "W8–9, 21, 24, 26–27, 34–36",
+      "Correct a missing attempt. Show the new chart and explain why a zero is different."
     ],
     [
       "ICT7",
       "Digital and 3D creation",
-      "Accessible HTML/CSS, graphics, presentation, dimensioned CAD, fit and user testing.",
-      "W4, 5, 6, 10, 11, 12, 13, 14, 15, 16",
-      "Usable digital content and a repairable, fit-checked enclosure model."
+      "Model a Pico case in Tinkercad, test an interactive app and create an accessible card.",
+      "W6, 15–16, 29–30",
+      "Show the revised opening, an improved app route and a track card usable without colour."
     ],
     [
       "ICT8",
       "Responsible and AI use",
-      "Privacy, safe prompts, security, reporting, rights, bias, verification and human oversight.",
-      "W13, 14, 15, 16",
-      "Verified claim and an explained privacy, fairness or failure decision."
+      "Check generated rules for unfair outcomes. Protect identities, check sources and credit artwork.",
+      "W4, 12–16, 23, 25–26, 29",
+      "Compare two routes through your own app. Defend a change and identify a case the first test missed."
     ]
   ],
   "design": [
     [
       "DT1",
       "Investigate and specify",
-      "W17–19, 25, 29",
-      "Evidence of user needs, comparison with an existing solution and measurable targets."
+      "W13, 17–19, 25, 29",
+      "Identify a need, compare existing solutions and match each measurable target to a test."
     ],
     [
       "DT2",
       "Develop and communicate",
-      "W20–21, 27, 30",
-      "Three different ideas, a justified choice and a labelled plan with dimensions where needed."
+      "W6, 14, 20–21, 27, 30",
+      "Show two case layouts and a CAD model. For the fair, justify a choice from three concepts and label the build plan."
     ],
     [
       "DT3",
       "Materials and making",
-      "W21–23, 26, 31",
-      "Physical materials/joints trials, accurate making and recorded improvements."
+      "W6, 21–23, 26",
+      "Compare a measured opening with the drawing. Record CAM only after supervised machine manufacture. Show your own making."
     ],
     [
       "DT4",
       "Technical knowledge",
-      "W22–23, 31",
-      "Appropriate structure/mechanism, assembly and safe operation."
+      "W6, 22–23",
+      "Explain a difference between the planned and actual fit. Adjust the opening and check it again. Assess a mechanism only if the student demonstrates one."
     ],
     [
       "DT5",
       "Test and evaluate",
-      "W19, 21, 24–28, 30–32",
-      "Repeated target-based tests, user evidence, revisions and individual evaluation."
+      "W6, 19, 21, 24–28, 30, 32, 36",
+      "Compare matched trials before and after a change. Explain a user’s response and one limitation."
     ],
     [
       "DT6",
       "Electronics and control",
-      "W23, 31 where used",
-      "Where relevant, demonstrate a control, a fault and a reset. If the team chose a mechanical solution, check electronics separately in the autumn builds."
+      "W1–5, 7–12, 31–32",
+      "Demonstrate an input, decision, output and reset. Explain which connection supplies power and which carries data."
     ]
   ],
   "enterprise": [
     [
       "ENT1",
-      "Audience and ethical offer",
+      "Audience and access",
       "W33, 35",
-      "Market evidence, approved purpose, roles and a tested offer."
+      "Observe a visitor using the game. Explain how someone can take part for free."
     ],
     [
       "ENT2",
       "Finance and records",
-      "W34, 36",
-      "Checked costs/prices, revenue, donations and net proceeds; adults manage payments."
+      "W34–36",
+      "Separate the display cost from printing costs. Check the balance against the number of sets taken."
     ],
     [
       "ENT3",
       "Communication and launch",
       "W35–36",
-      "Accessible promotion, stock/production plan and event evidence."
+      "Swap roles at the practice stall and give a recommendation using the results."
     ],
     [
       "ENT4",
       "Planning and evaluation",
       "W33, 35–36",
-      "Decisions, teamwork, fair claims, feedback and accountable handover."
+      "Compare a batch of five sets with printing on request. Account for unused sets."
     ]
   ],
   "atl": [
     [
       "Research",
-      "Check sources, ask useful questions and distinguish simulated from measured data."
+      "W17–18 · Compare a user account with independent evidence. Identify a change to the brief."
     ],
     [
       "Thinking",
-      "Decompose, compare options, test boundaries and use results to improve."
+      "W19–21 · Decide what success looks like before building. Compare three ideas."
     ],
     [
       "Communication",
-      "Explain code and design decisions; make accessible labels, diagrams and demonstrations."
+      "W27–28 · Demonstrate one decision and explain what the results cannot show."
     ],
     [
       "Social",
-      "Rotate technical roles, critique respectfully and act on user feedback."
+      "W25, 35 · Listen during a user trial. Swap roles at the practice stall."
     ],
     [
       "Self-management",
-      "Plan manageable milestones, save versions, seek targeted help and finish a reliable core."
+      "W21–23, 26 · Plan the build, record changes and repeat a test."
     ]
   ],
   "ai_skills": [
     [
-      "Frame a useful problem",
-      "Identify who needs help and write a testable requirement.",
-      "Compare competing needs, constraints and a low-tech alternative.",
-      "W13, 15–18, 29 · brief and user evidence."
+      "Choose how to work",
+      "Try tracing a press, request a line of code or ask for one question at a time.",
+      "Decide whether to trace the list yourself, ask for a direct fix or use questions to find the fault.",
+      "During practice · Change route at any step. Explain the decision and show the test."
     ],
     [
-      "Work with AI critically",
-      "Ask for an explanation or hint, give a clear goal and check the answer.",
-      "Ask for test cases or critique, then verify the result independently.",
-      "W3, 12–14, 21–27 · help log, corrected claim/code and own explanation."
+      "Question a suggestion",
+      "Trace a held click before accepting an explanation.",
+      "Find a button press that breaks a suggested rule.",
+      "W4, 12 · Demonstrate the fault and defend the correction."
     ],
     [
-      "Judge information and data",
-      "Check sources, label simulated data and separate missing from zero.",
-      "Check provenance, units, bias, uncertainty and whether a conclusion follows.",
-      "W2–3, 9–10, 12–14 · verified claim and checked data record."
+      "3D design and physical fit",
+      "Place controls and compare joints on a full-size lid.",
+      "Measure a real button, compare the fit with CAD and adjust the opening.",
+      "W6 · Show the model and measurements."
     ],
     [
-      "Debug and test evidence",
-      "Explain the expected result, test a boundary and repair a fault.",
-      "Use normal, boundary and failure tests; check old behaviour after changes.",
-      "W6–9, 13–14, 23–26 · before/after test evidence."
+      "Design for people",
+      "Check what a blank entry could mean.",
+      "Find a user who struggles with the first route.",
+      "W13–14 · Select an idea and justify it against the user’s need."
     ],
     [
-      "Design systems and automation",
-      "Connect input, decision and output; keep the user in control.",
-      "Explain components, data paths, feedback and an override/offline response.",
-      "W7–9, 11, 13, 21–26 · system diagram and tested control."
+      "Check generated work",
+      "Verify a claim and establish permission for an image.",
+      "Run two routes and repeat the original test after a change.",
+      "W15–16 · Use Canva Code to build the app. Choose what to delegate. Show what you checked and why you accepted or changed it."
     ],
     [
-      "Model and make in 3D",
-      "Use dimensions, holes and access to design a useful enclosure.",
-      "Compare fit allowances, assembly, repair and material choices.",
-      "Y7 W12 / Y8 W10 · W19–22, 30–31 · CAD plus physical fit evidence."
+      "Check evidence",
+      "Identify another reason a trial improved.",
+      "Include missed attempts before judging the result.",
+      "W23, 26 · Compare trials, explain an uncertainty and decide what to do."
     ],
     [
-      "Design for people and accessibility",
-      "Use understandable signals, readable labels and an accessible control.",
-      "Observe a user, identify a barrier and justify an improvement.",
-      "W11–13, 16, 24, 29–32 · user test and revised design."
-    ],
-    [
-      "Protect people and information",
-      "Know which data should not enter AI; use safe sharing and credit sources.",
-      "Review privacy, security, rights, fairness and human responsibility.",
-      "W3–4, 11–14, 27, 35 · scenario decision and responsible publication."
-    ],
-    [
-      "Collaborate and keep versions",
-      "Save named versions, rotate technical jobs and explain a change.",
-      "Compare versions, record decisions and make a reproducible handover.",
-      "All practical weeks · version record and individual technical contribution."
-    ],
-    [
-      "Evaluate impact and communicate honestly",
-      "Explain the useful result and what the prototype cannot prove.",
-      "Use cost, user feedback, sustainability and test evidence to justify a pitch.",
-      "W25–28, 33–36 · evidence-based pitch and enterprise evaluation."
+      "Take responsibility",
+      "Explain one limitation to a visitor.",
+      "Explain a trade-off and a case that still needs testing.",
+      "W27–28 · Defend an individual contribution to the fair."
     ]
   ],
   "phases": [
@@ -607,10 +717,6 @@
       "Tinkercad Circuits and 3D Design",
       "https://www.tinkercad.com/"
     ],
-    "circuits": [
-      "Arduino in Tinkercad Circuits",
-      "https://www.tinkercad.com/circuits"
-    ],
     "pico": [
       "New Raspberry Pi Pico MicroPython simulation",
       "https://wokwi.com/projects/new/micropython-pi-pico"
@@ -623,9 +729,9 @@
       "Raspberry Pi Foundation Python editor",
       "https://editor.raspberrypi.org/en/projects/blank-python-starter"
     ],
-    "pi": [
-      "Physical computing on a Raspberry Pi computer",
-      "https://projects.raspberrypi.org/en/projects/physical-computing"
+    "canva": [
+      "Canva Code",
+      "https://www.canva.com/ai-code-generator/"
     ]
   },
   "sources": [
@@ -664,14 +770,24 @@
     [
       "IB MYP Design",
       "https://ibo.org/programmes/middle-years-programme/curriculum/design/"
+    ],
+    [
+      "England KS3 design and technology",
+      "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study"
     ]
   ],
   "notes": [
-    "These 36 teaching weeks assume two 40-minute periods each week. Use the first to model one skill and the second to build and check it. Adjust for holidays.",
-    "Keep the established lesson numbers as resource labels. Start at the first unmastered skill. A kit on the site does not establish that it has been taught.",
-    "Start with a human design. Use approved AI to suggest an overlooked test. For Create. Code. Change. use Canva Code with invented data and one UN goal. January is our internal review. Staff check external entry instructions. Ask every student to explain and adapt their own rule without AI.",
-    "Use a prototype made from card to check dimensions before printing a part. Observe actual making separately from circuit simulation.",
-    "Keep earlier ICT work as evidence where appropriate. Check any remaining gaps explicitly, including representation, networks, search and sort, linked records, and writing functions.",
-    "Classroom simulations use invented data. Ask permission before sharing. Leave real money to adults at a school-approved event."
+    "The core timetable gives 36 weeks of two 40-minute periods, or 48 hours. The linked practice replaces part of the lesson. Count extra periods only when delivered.",
+    "Open the weekly kit and the two lesson plans together. Numbers on earlier standalone guides belong to the archive.",
+    "Let students choose support at each practice step. Use invented data and school-approved tools. Check any external competition rules before submitting.",
+    "Observe each student making and testing a part. Record physical work separately from circuit simulation and CAD. Use the teacher tracker to identify missing evidence.",
+    "W30 models network messages by role play. Year 9 develops this work through network updates and linked records.",
+    "Use pretend tokens at the practice stall. Adults manage payments at any approved event."
+  ],
+  "track": "../../kits/#track/8",
+  "ai_choice": [
+    "At each practice step you choose. Insource by working it out yourself. To outsource part of the task, ask AI for a quick answer or use the Socratic method. Ask for one question at a time and decide when to switch.",
+    "For the school competition, build with Canva Code. You decide the problem, the rule and what to keep. Credit the help you use.",
+    "All routes earn equal credit for the same evidence. You can judge a suggestion supplied by your teacher. Close AI for individual checks. Demonstrate the change and explain your decision."
   ]
 }
