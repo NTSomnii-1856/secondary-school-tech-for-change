@@ -120,9 +120,18 @@ h1,h2,p{overflow-wrap:anywhere}main>.grid2{margin-top:24px}
 .fair-duo .task h2{line-height:1.4}.fair-duo input{display:block;width:100%;min-width:0;min-height:44px;border:1px solid #6d8d85;border-radius:6px;padding:6px;font-size:1rem}
 .fair-duo label{display:block;margin:10px 0}.calc{display:grid;align-items:center;gap:4px;grid-template-columns:1.35fr repeat(3,1fr);font-size:.9rem}.calc b{overflow-wrap:anywhere}
 .fair-duo output{background:#e2f5e5;margin-top:12px;border-radius:8px;padding:13px;overflow-wrap:anywhere;display:block}
-.fair-years,.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-.fair-years a{background:#fff;border-radius:12px;padding:16px;display:grid;grid-template-columns:68px 1fr;gap:10px;text-decoration:none;color:var(--ink);border:1px solid var(--rule)}
-.fair-years a:hover{background:#ebf9c5}
+.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.standards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 16px}
+.standards a{display:flex;flex-direction:column;gap:4px;padding:14px 18px;font-size:1rem;text-decoration:none;color:var(--ink);background:white;border:1px solid var(--rule);border-radius:16px 12px 15px 11px}
+.standards a b{font-size:1.18rem}
+.standards a:hover,.standards a[aria-current]{background:var(--wash);border-color:var(--ink)}
+.standards a[aria-current]{box-shadow:2px 3px var(--ink)}
+.year-standard{display:grid;grid-template-columns:1.35fr 1fr;background:#fffefa;border:1px solid var(--rule);border-left:7px solid var(--wash);border-radius:15px;overflow:hidden}
+.year-standard>div{padding:22px}
+.year-standard>div+div{background:color-mix(in srgb,var(--wash) 32%,white)}
+.year-standard h2{font-size:1.35rem;line-height:1.36}
+.year-standard p:last-child,.year-standard .links{margin-bottom:0}
+@media(max-width:800px){.standards{grid-template-columns:repeat(2,1fr);gap:8px}.standards a{padding:11px;font-size:.92rem}.year-standard{grid-template-columns:1fr}.year-standard>div{padding:15px}.year-standard h2{font-size:1.16rem}}
 .scoregrid details{margin:0;border:1px solid var(--rule);padding:4px 16px;border-radius:12px;background:white}
 @media(max-width:850px){.lens{grid-template-columns:repeat(3,1fr);gap:8px}.lens-label{grid-column:1/-1}.pillar{flex-direction:column;gap:1px;font-size:.95rem;padding:5px 2px}.pillar svg{height:42px;width:55px}.scoregrid,.fair-years{grid-template-columns:1fr}}
 @media(max-width:510px){.progress:has(+.lens){display:grid;grid-template-columns:1fr 1fr;gap:5px}.progress:has(+.lens) button{font-size:.88rem;line-height:1.25;padding:6px;min-height:43px}.calc{font-size:.76rem}.calc input{padding:3px}.fair-duo .task h2{font-size:1.19rem}}
