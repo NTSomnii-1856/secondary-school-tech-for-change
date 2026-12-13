@@ -1,341 +1,372 @@
 {
   "year": 8,
-  "updated": "22 November 2026",
+  "updated": "13 December 2026",
   "meta": {
     "title": "Year 8 Python and connected systems",
     "route": "Python first, then Raspberry Pi Pico MicroPython in Wokwi; full Raspberry Pi computer concepts and hardware where available.",
-    "next": "Week 8 remains the teacher-revised random light game. Week 9 now has the ready-wired button-memory guide. Week 10 designs its Pico case in Tinkercad. Both guides include a notebook, optional problems, teacher notes and printing.",
-    "intro": "Students keep building confidence in Python, then use the same ideas to control a simulated device. They develop functions, data handling, 3D design and system testing before the major physical project."
+    "next": "Open a kit for the steps, code notebook, challenge and individual demonstration. The original lesson guides keep their earlier numbers.",
+    "intro": "Four projects teach Pico MicroPython in Wokwi. Students then design a screen with AI and build a physical solution for a community partner."
   },
   "weeks": [
     {
       "week": 1,
-      "title": "Rules that work for people",
-      "learn": "Decomposition, flowcharts and decisions with competing needs.",
-      "make": "Retain actual earlier rule/design work; do not assume Python functions were already taught.",
-      "evidence": "A traced rule and explanation of a design choice.",
-      "codes": "ICT3 ICT8",
-      "status": "earlier learning"
+      "title": "Remember the Lights · Match each light",
+      "learn": "Players use digits 1, 2 and 3. Python counts list positions from 0.",
+      "make": "Place a card by each light in the Pico guide. Use leds[0], then leds[1], then leds[2] to flash them.",
+      "evidence": "The first light is red, the second yellow and the third green.",
+      "codes": "ICT2 ICT3 ICT4",
+      "status": "Project plan",
+      "link": "../../kits/#8-code"
     },
     {
       "week": 2,
-      "title": "Can we trust this record",
-      "learn": "Fields, types, units, source and time; missing is different from zero.",
-      "make": "Use actual earlier data work or a short repair activity to establish the starting point.",
-      "evidence": "A structured record with a justified correction.",
-      "codes": "ICT1 ICT6 ICT8",
-      "status": "earlier learning"
+      "title": "Remember the Lights · Show three flashes",
+      "learn": "A counted loop repeats the same instructions. A dark gap separates flashes. A random choice can repeat. The game has to save each choice as it happens.",
+      "make": "Type for turn in range(1, 4): then indent the light commands. Flash red three times, switching it off between flashes. Start order empty before the loop. Choose a position from 0 to 2 each turn. Save its player digit and flash that light.",
+      "evidence": "Temporarily print order after the loop. Its three digits match the lights you saw.",
+      "codes": "ICT2 ICT3 ICT4",
+      "status": "Project plan",
+      "link": "../../kits/#8-code"
     },
     {
       "week": 3,
-      "title": "Keep evidence you can explain",
-      "learn": "Research, safe AI use, file versions and communicating a claim.",
-      "make": "Retain the class work that was actually completed and collect missing evidence through later tasks.",
-      "evidence": "Credited evidence and an organised working file.",
-      "codes": "ICT1 ICT7 ICT8",
-      "status": "earlier learning"
+      "title": "Remember the Lights · Let someone play",
+      "learn": "A comparison checks whether both pieces of text match exactly.",
+      "make": "Hide the printed answer. Ask for the player’s digits with input(). Compare their answer with order.",
+      "evidence": "A correct pattern wins. A different order loses, even when it uses the same colours. Individual check · Give the player four flashes. Show that the saved answer also has four digits and a three-digit guess fails.",
+      "codes": "ICT2 ICT3 ICT4",
+      "status": "Project plan",
+      "link": "../../kits/#8-code"
     },
     {
       "week": 4,
-      "title": "Python game studio",
-      "learn": "Variables, input/output, selection and repetition in a small game.",
-      "make": "Keep the beginner Python game activity and stronger-student challenges already prepared.",
-      "evidence": "A working program, a personal change and an explanation of a test.",
-      "codes": "ICT2 ICT3",
-      "status": "prepared or earlier learning"
+      "title": "Press the Pattern · Read one button",
+      "learn": "A button with a pull-up reads 1 when released and 0 when pressed.",
+      "make": "Run the red button check in the Pico guide. Leave it alone once. Run again and hold red for the reading.",
+      "evidence": "The first run shows 1. The held button gives 0.",
+      "codes": "ICT1 ICT2 ICT5 ICT7 DT2",
+      "status": "Project plan",
+      "link": "../../kits/#8-make"
     },
     {
       "week": 5,
-      "title": "Python lists and for loops",
-      "learn": "Classroom teaching focused on Python lists and counted range loops.",
-      "make": "Teacher-led replacement for the unsuccessful binary pixel lesson. Keep the original page as a revision resource, not proof of coverage.",
-      "evidence": "Actual list/loop work from class. Bits, bytes and image representation remain unconfirmed.",
-      "codes": "ICT2 ICT4",
-      "status": "taught: lists and loops; representation needs revisiting"
+      "title": "Press the Pattern · Give each turn a cue",
+      "learn": "The Pico reads the button once, three seconds after the message. The game compares the complete answer with the pattern after all three turns.",
+      "make": "At the prompt, hold red until Saved appears. Let go during the two-second pause. Repeat with yellow and green. Play the three flashes. Use the three button turns in place of typed input. Compare answer and order.",
+      "evidence": "Matching presses win. Missing a turn or swapping two different colours loses.",
+      "codes": "ICT1 ICT2 ICT5 ICT7 DT2",
+      "status": "Project plan",
+      "link": "../../kits/#8-make"
     },
     {
       "week": 6,
-      "title": "One LED, then traffic lights",
-      "learn": "Setup, a single LED output, on/off states and timing in MicroPython on a Raspberry Pi Pico. Traffic-light sequencing is the continuing extension.",
-      "make": "The class started the three-light sequence. Students continue from their own working code in Lesson 7.",
-      "evidence": "A working light or completed traffic sequence shown in class.",
-      "codes": "ICT2 ICT5",
-      "status": "classroom report: traffic lights started; most students still finishing",
-      "link": "../week-6-light-memory-game/"
+      "title": "Press the Pattern · Design for a visitor",
+      "learn": "Matching numbers help a player pair a light with its button.",
+      "make": "Try two layouts on card. Model the best in Tinkercad with three light holes, three button holes and a cable opening.",
+      "evidence": "A new player can pair all three controls with their lights without naming any colour. Individual check · Allow five seconds to choose each button. Keep the two-second release pause and show what happens on a missed turn.",
+      "codes": "ICT1 ICT2 ICT5 ICT7 DT2",
+      "status": "Project plan",
+      "link": "../../kits/#8-make"
     },
     {
       "week": 7,
-      "title": "Finish your traffic lights",
-      "learn": "Coding: control the order and timing of three outputs in MicroPython. Extra: coordinate pedestrian lights with car red. Community Project: understand the engineering method and define a problem worth solving.",
-      "make": "Period 1 (40 minutes): finish the traffic lights. Early finishers add a timed walk signal after cars stop. Period 2 (40 minutes): define the Smart Beehive problem.",
-      "evidence": "A working light sequence. The extra keeps car red on throughout the walk signal. Community evidence: define a user and need.",
-      "codes": "ICT2 ICT3 ICT5 DT1",
-      "status": "prepared lesson; classroom outcome not yet checked",
-      "link": "../week-7-pedestrian-crossing/"
+      "title": "Vault Run · Wake the vault",
+      "learn": "The white dome senses movement. The two silver circles measure distance.",
+      "make": "Run once without moving. Restart. Click the dome, then Simulate Motion within ten seconds.",
+      "evidence": "No movement leaves the vault asleep. A wave starts Turn 1.",
+      "codes": "ICT2 ICT3 ICT5 ICT6",
+      "status": "Project plan",
+      "link": "../../kits/#8-sensors"
     },
     {
       "week": 8,
-      "title": "Guess the light order",
-      "learn": "Build a random three-light memory game using LED lists, list positions, random.randint(), text for the answer, counted range loops and while True. Introduce each new idea in a separate build step with a notebook example.",
-      "make": "Period 1 (40 minutes): continue the teacher-provided Level 1 game through short build-and-test steps. Students can return to an earlier step or move to score, pretend-point bets and faster-round challenges. Period 2 (40 minutes): research the Smart Beehive project.",
-      "evidence": "Explain how list positions 0, 1 and 2 become player digits 1, 2 and 3. Check a correct and incorrect answer and show that each round resets its order. Challenge evidence includes score updates, affordable point bets and a minimum light delay. Community evidence includes useful research findings.",
-      "codes": "ICT2 ICT3 ICT8 DT1",
-      "status": "prepared lesson; classroom outcome not yet checked",
-      "link": "../week-8-memory-game/"
+      "title": "Vault Run · Learn the moves",
+      "learn": "A threshold is the number that separates two groups. Here, below 100 cm is N for near. The rest is F for far.",
+      "make": "Click the two silver circles. Slide to about 40 cm, then 180 cm, then 40 cm. Wait for each Saved message before moving.",
+      "evidence": "The terminal shows NFN. The small light on the Pico comes on.",
+      "codes": "ICT2 ICT3 ICT5 ICT6",
+      "status": "Project plan",
+      "link": "../../kits/#8-sensors"
     },
     {
       "week": 9,
-      "title": "Memory game: press the pattern",
-      "learn": "Read a pull-up button, save its digit as text and print the saved answer. Use the familiar for-in-range loop for three timed choices. Compare the saved buttons with the three-light pattern.",
-      "make": "Period 1 (40 minutes): use this lesson’s wiring and starter. Read one button, save one choice, then save three choices using press-and-hold, Saved and Let go prompts. Add the light pattern and answer check. A simple optional challenge shortens the choice time. Period 2 (40 minutes): brainstorm two ideas for the separate Smart Beehive project.",
-      "evidence": "Show the answer growing from 1 to 13 to 132. Explain why it is cleared above the loop. Test a matching pattern, a wrong choice, a missed turn and a repeated colour. Explain when each held button is read.",
-      "codes": "ICT1 ICT2 ICT3 ICT5 DT1",
-      "status": "prepared lesson; classroom outcome not yet checked",
-      "link": "../week-9-button-memory-game/"
+      "title": "Vault Run · Hide your own combination",
+      "learn": "The same letters in a different order make a different key.",
+      "make": "Change secret to another three-letter pattern. Give your partner a clue. Try a wrong order before the right one. Chart three trials in a spreadsheet. Label the units and check one total by hand.",
+      "evidence": "Only the correct order opens the vault. Stop and start to play again. Individual check · Move the dividing line to 150 cm. Show a distance that now earns a different letter and one that stays the same.",
+      "codes": "ICT2 ICT3 ICT5 ICT6",
+      "status": "Project plan",
+      "link": "../../kits/#8-sensors"
     },
     {
       "week": 10,
-      "title": "A case for your memory game",
-      "learn": "Use Tinkercad Ruler, Hole and Group to model a game case from supplied dimensions. Build a body, a separate lid and openings for the controls.",
-      "make": "Start a new CAD design. Follow five short steps to make a body, lid, three button openings, three LED openings and USB access. Check the supplied Pico planning block inside the body.",
-      "evidence": "Dimensioned body and lid, 3 mm walls and floor, through-openings, space for the Pico and wiring, and one improvement after a partner check. Measure real controls before manufacturing.",
-      "codes": "ICT1 ICT7 DT2",
-      "status": "prepared lesson; classroom outcome not yet checked",
-      "link": "../week-10-game-case/"
+      "title": "Quiz Boss · Meet the boss",
+      "learn": "The top line asks a question. The bottom line gives choices A, B and C.",
+      "make": "Start the game. Hold one button until the screen shows your result. Release it before the next question.",
+      "evidence": "A correct choice takes one life from the boss. A wrong or missed choice costs your team one life.",
+      "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
+      "status": "Project plan",
+      "link": "../../kits/#8-quiz"
     },
     {
       "week": 11,
-      "title": "Meet the Raspberry Pi computer",
-      "learn": "A Linux single-board computer, OS, files, networks, client/server messages and GPIO.",
-      "make": "Compare a full Raspberry Pi with Pico. Use a school Pi demonstration if available, or labelled system/file traces. Inspect a recorded JSON response and plan offline behaviour.",
-      "evidence": "System/network diagram, interpreted record and an honest offline response.",
-      "codes": "ICT1 ICT4 ICT5 ICT8",
-      "status": "planned"
+      "title": "Quiz Boss · Write your own round",
+      "learn": "Matching list positions keep each question, its choices and its correct letter together.",
+      "make": "Replace the first question and its options. Update the first letter in keys. Keep each display line within 16 characters.",
+      "evidence": "Ask a partner to play. Try a wrong choice and the correct one on separate runs.",
+      "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
+      "status": "Project plan",
+      "link": "../../kits/#8-quiz"
     },
     {
       "week": 12,
-      "title": "Make your evidence understandable",
-      "learn": "Accessible HTML/CSS, graphics, presentation and responsible AI-assisted communication.",
-      "make": "Create a small device dashboard or explanation page using a supplied game-results table; verify one AI-generated claim and improve the page after a user test.",
-      "evidence": "Credited digital artefact, verified claim and a recorded accessibility improvement.",
-      "codes": "ICT1 ICT6 ICT7 ICT8",
-      "status": "planned"
+      "title": "Quiz Boss · Check a fair finish",
+      "learn": "A game can stop early when one side has no lives left.",
+      "make": "Try a turn with no button held. Restart and answer the first two questions correctly. Restart for another team.",
+      "evidence": "No press earns no point. Two wins end the match before question three. A restart restores both lives. Individual check · Swap two choices in one question. Move its correct letter as well. Show why the old button now loses a life.",
+      "codes": "ICT1 ICT2 ICT3 ICT5 ICT7",
+      "status": "Project plan",
+      "link": "../../kits/#8-quiz"
     },
     {
       "week": 13,
-      "title": "Connect the whole system",
-      "learn": "Integrate a Python/MicroPython controller, structured data, CAD and a usable explanation.",
-      "make": "Adapt earlier components for a chosen need. Distinguish the simulated device, data and physical build still required.",
-      "evidence": "Independent function change, system test log and a justified design decision.",
-      "codes": "ICT1 ICT2 ICT3 ICT4 ICT5 ICT6 ICT7 ICT8",
-      "status": "planned"
+      "title": "Can you spot the clue? · Choose a host",
+      "learn": "In this practice game a reading of 50 or more means Bright. A dash means no reading.",
+      "make": "Choose the greenhouse, model hive or school reading corner. Make cards for 0, 50 and a dash. Decide which button wins each round. Keep the first sketch. Leave real names and school data out of prompts.",
+      "evidence": "Zero is a real reading. The dash is the only missing one.",
+      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "status": "Project plan",
+      "link": "../../kits/#8-sprint"
     },
     {
       "week": 14,
-      "title": "Demonstrate and improve",
-      "learn": "Individual transfer, algorithm reasoning and closing gaps in the ICT portfolio.",
-      "make": "Change a function, diagnose a fault, check a data result and explain privacy/network choices. Recheck gaps before Christmas.",
-      "evidence": "Individual coverage record and corrected evidence; no separate exam.",
-      "codes": "ICT1 ICT2 ICT3 ICT4 ICT5 ICT6 ICT7 ICT8",
-      "status": "planned"
+      "title": "Can you spot the clue? · Make a playable screen",
+      "learn": "A list holds the clues in the order you want to show them.",
+      "make": "Open AI partner. Adapt the screen to your host. Play all three rounds. Keep both versions and identify which part was generated.",
+      "evidence": "The game shows one clue at a time and explains each answer.",
+      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "status": "Project plan",
+      "link": "../../kits/#8-sprint"
     },
     {
       "week": 15,
-      "title": "Choose a need worth solving",
-      "learn": "Investigate a specific beneficiary and compare a simple non-digital response.",
-      "make": "Investigate a specific beneficiary and compare a simple non-digital response.",
-      "evidence": "Brief, source evidence and one testable core function.",
-      "codes": "DT1",
-      "status": "planned"
+      "title": "Can you spot the clue? · Challenge the score",
+      "learn": "A score must change only once per clue.",
+      "make": "Choose a correct answer twice before pressing Next. Try a wrong answer on the next clue. Restart. Try a case the first design missed and compare it with your own rule.",
+      "evidence": "The double click earns one point. The wrong answer adds nothing. Restart returns to zero.",
+      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "status": "Project plan",
+      "link": "../../kits/#8-sprint"
     },
     {
       "week": 16,
-      "title": "Listen before designing",
-      "learn": "Research users, existing products and constraints. Use the community review after this week.",
-      "make": "Research users, existing products and constraints. Use the community review after this week.",
-      "evidence": "Research findings and a recorded change to an assumption.",
-      "codes": "DT1",
-      "status": "planned"
+      "title": "Can you spot the clue? · Prepare the exhibit",
+      "learn": "A useful label helps a first-time visitor decide without a host.",
+      "make": "Let someone play in silence. Improve one label. Give the April team your answer key and a test that could catch a mistake.",
+      "evidence": "A new player can explain the difference between 0 and a dash. Individual check · Close AI. Raise the game limit to 60. Give the answers for 50, 60 and a dash. Show the change in your Python rule or on cards.",
+      "codes": "ICT1 ICT3 ICT6 ICT7 ICT8",
+      "status": "Project plan",
+      "link": "../../kits/#8-sprint"
     },
     {
       "week": 17,
-      "title": "Write a specification you can test",
-      "learn": "Turn the need into measurable targets and plan who will test them.",
-      "make": "Turn the need into measurable targets and plan who will test them.",
-      "evidence": "Year 7: five targets. Year 8: six targets with justified constraints.",
-      "codes": "DT1 DT5",
-      "status": "planned"
+      "title": "Choose your partner",
+      "learn": "A community brief starts with a real need.",
+      "make": "Choose the school, greenhouse or model beehive route. Ask a partner what is hard to do now.",
+      "evidence": "One need explained in the partner’s own terms.",
+      "codes": "DT1",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 18,
-      "title": "Explore three possible solutions",
-      "learn": "Sketch three concepts and compare usefulness, feasibility and impact.",
-      "make": "Sketch three concepts and compare usefulness, feasibility and impact.",
-      "evidence": "Three concepts, a justified choice and user feedback.",
-      "codes": "DT2",
-      "status": "planned"
+      "title": "Check the research",
+      "learn": "A useful quiz helps someone make a decision.",
+      "make": "Choose a project below. Ask the host which reading visitors might misunderstand. Find one example in their research or demonstration. Compare one existing approach with the partner’s experience.",
+      "evidence": "Agree what the player should do when the reading is missing.",
+      "codes": "DT1",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 19,
-      "title": "Model the design in 3D",
-      "learn": "Develop CAD, dimensions, assembly and access before using materials.",
-      "make": "Develop CAD, dimensions, assembly and access before using materials. Year 7 checks basic dimensions and access; Year 8 compares tolerances, assembly and repair.",
-      "evidence": "CAD/drawings, fit evidence and a material/component plan.",
-      "codes": "DT2 DT3",
-      "status": "planned"
+      "title": "Agree a fair comparison",
+      "learn": "A target says what will count as success.",
+      "make": "Do pictures beside the words help new players make more correct first choices? Decide what to change and keep the same.",
+      "evidence": "A measurement, a comparison and a limit agreed with the partner.",
+      "codes": "DT1 DT5",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 20,
-      "title": "Test materials and movement",
-      "learn": "Compare materials, joints, structures or mechanisms that matter to the chosen design.",
-      "make": "Compare materials, joints, structures or mechanisms that matter to the chosen design.",
-      "evidence": "A physical trial, measurements and a justified making method.",
-      "codes": "DT3 DT4",
-      "status": "planned"
+      "title": "Choose a design",
+      "learn": "To test pictures fairly, keep the same words and positions.",
+      "make": "Sketch three options. Make two sets of labels for keys 1, 2 and 3. Add a picture to each label in set B. Sketch a sensor holder in Tinkercad.",
+      "evidence": "Both sets say Dim, Bright and Missing. Only B has pictures.",
+      "codes": "DT2",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 21,
-      "title": "Build the control function",
-      "learn": "Transfer the autumn code and circuit into the project and isolate one fault at a time.",
-      "make": "Use Python/MicroPython with Pico or a justified Raspberry Pi computer route where programmable control benefits the chosen brief. Transfer the autumn code and circuit into the project and isolate one fault at a time.",
-      "evidence": "Explained controller and input/output test record.",
-      "codes": "DT4 DT6",
-      "status": "planned"
+      "title": "Make a full-size model",
+      "learn": "A measured model can reveal a problem before printing.",
+      "make": "Measure the parts. Try card first. Model one bracket, sign or control panel in Tinkercad.",
+      "evidence": "An annotated dimension and a fit check.",
+      "codes": "DT2 DT3",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 22,
-      "title": "Make and assemble a physical prototype",
-      "learn": "Make the structure/housing and integrate controls, access and any necessary mechanism.",
-      "make": "Make the structure/housing and integrate controls, access and any necessary mechanism.",
-      "evidence": "An actual physical assembly, making record and safe reset.",
-      "codes": "DT3 DT4 DT6",
-      "status": "planned"
+      "title": "Make one part work",
+      "learn": "The Pico converts light into a number. A dash means the measurement was skipped.",
+      "make": "Use Build instructions. Collect one shaded and one uncovered reading. Run the quiz with both numbers and a dash.",
+      "evidence": "A player can score three points. A wrong answer earns nothing. A zero is still a reading.",
+      "codes": "DT4 DT6",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 23,
-      "title": "Find out where it fails",
-      "learn": "Test normal, boundary and failure conditions against the specification.",
-      "make": "Test normal, boundary and failure conditions against the specification. Year 7 uses a structured test log; Year 8 justifies repeat counts and checks interactions between components.",
-      "evidence": "Repeated results, a fault explanation and a ranked improvement.",
-      "codes": "DT5 DT6",
-      "status": "planned"
+      "title": "Join the parts",
+      "learn": "A working program still needs a usable physical design.",
+      "make": "Assemble the model. Compare a card piece with an improved or printed part. Check reach and cable access.",
+      "evidence": "Working model and a reason for the material choice.",
+      "codes": "DT3 DT4 DT6",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 24,
-      "title": "Let someone else use it",
-      "learn": "Observe an approved user or peer using the prototype without coaching.",
-      "make": "Observe an approved user or peer using the prototype without coaching.",
-      "evidence": "Usability evidence and a specific design revision.",
-      "codes": "DT1 DT5",
-      "status": "planned"
+      "title": "Run the comparison",
+      "learn": "A player who already knows the answers has an advantage.",
+      "make": "Give A to three new players and B to three others. Use the same saved clues. Count first choices without helping.",
+      "evidence": "Compare correct answers out of nine per set. Check the missing clue separately.",
+      "codes": "DT5 DT6",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 25,
-      "title": "Improve the part that matters",
-      "learn": "Use evidence to revise the mechanism, housing, interface or code.",
-      "make": "Use evidence to revise the mechanism, housing, interface or code.",
-      "evidence": "Before/after evidence; explain the trade-off.",
-      "codes": "DT3 DT5 DT6",
-      "status": "planned"
+      "title": "Invite a new user",
+      "learn": "Unprompted use can reveal hidden problems.",
+      "make": "Ask the partner to try it without coaching. Collect one suggestion and a count or timing.",
+      "evidence": "One observation that supports or challenges the design.",
+      "codes": "DT1 DT5",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 26,
-      "title": "Make the demonstration dependable",
-      "learn": "Repeat the core tests; prepare reset, fallback and honest operating limits.",
-      "make": "Repeat the core tests; prepare reset, fallback and honest operating limits.",
-      "evidence": "A reliable demonstration version and a handover guide.",
-      "codes": "DT4 DT5",
-      "status": "planned"
+      "title": "Change one thing",
+      "learn": "Repeating the same test helps show the effect of a change.",
+      "make": "Change one feature. Repeat the original test.",
+      "evidence": "Before and after evidence with units and an honest limitation.",
+      "codes": "DT3 DT5 DT6",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 27,
-      "title": "Prepare the competition entry",
-      "learn": "Communicate the need, design process, original contribution and strongest test evidence.",
-      "make": "Communicate the need, design process, original contribution and strongest test evidence.",
-      "evidence": "Entry package or school-jury presentation matched to the selected rules.",
-      "codes": "DT2 DT5",
-      "status": "planned"
+      "title": "Prepare the exhibit",
+      "learn": "A visitor must see both the result and how you know.",
+      "make": "Rehearse a working demo and a recovery if it fails. Credit sources and identify AI help.",
+      "evidence": "Each team member explains a different design choice.",
+      "codes": "DT2 DT4 DT5",
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 28,
-      "title": "Demonstrate and evaluate the invention",
-      "learn": "Present, answer technical questions and evaluate the outcome against targets.",
-      "make": "Present, answer technical questions and evaluate the outcome against targets.",
-      "evidence": "Checkpoint 2, individual technical explanation and next design priority.",
+      "title": "April science fair",
+      "learn": "A small trial can guide a choice while leaving some questions open.",
+      "make": "Improve one label. Fit the holder in card or print it in 3D. Retest with a new player. Give the game and results to your host. Hand the working model or recommendation to the partner.",
+      "evidence": "At the fair the host can start a fresh game and explain what the light readings cannot prove. Individual check · Swap the two measured clues in the list. Show that each still earns a point for the right answer. Then replace one clue with a dash and explain the score.",
       "codes": "DT5",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-fair"
     },
     {
       "week": 29,
-      "title": "Design for a new public audience",
+      "title": "Animal Track Decoder · Meet the visitors",
       "learn": "Launch a distinct exhibition brief across Humans, Animals and Nature; investigate visitor needs.",
-      "make": "Launch a distinct exhibition brief across Humans, Animals and Nature; investigate visitor needs.",
-      "evidence": "Fresh brief, audience evidence and a clear new purpose.",
+      "make": "Animals · A wildlife club wants a pocket quiz that helps families recognise three animal tracks.",
+      "evidence": "A visitor need and a test.",
       "codes": "DT1",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     },
     {
       "week": 30,
-      "title": "Prototype the visitor experience",
+      "title": "Animal Track Decoder · Compare two layouts",
       "learn": "Compare concepts and trial the interaction, labels and physical design.",
-      "make": "Compare concepts and trial the interaction, labels and physical design.",
-      "evidence": "Prototype, accessibility feedback and a justified choice.",
+      "make": "Compare two ways a first-time visitor could start. Check labels, reach and contrast.",
+      "evidence": "A justified layout choice.",
       "codes": "DT2 DT5",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     },
     {
       "week": 31,
-      "title": "Make the exhibition version",
-      "learn": "Produce the exhibit/product/workshop and document repeatable making or operation.",
-      "make": "Produce the exhibit/product/workshop and document repeatable making or operation.",
-      "evidence": "Physical making, a working interaction and operating instructions.",
+      "title": "Animal Track Decoder · Make the exhibit",
+      "learn": "A list keeps answers in order. Card 1 uses the first answer, at position 0.",
+      "make": "Find duck, deer and fox tracks in a wildlife guide. Draw and number the cards. Give each animal a Pico button.",
+      "evidence": "Show the card number on screen. For each card, the right button lights its LED and a wrong answer gives a retry.",
       "codes": "DT3 DT4 DT6",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     },
     {
       "week": 32,
-      "title": "Pilot the exhibition",
-      "learn": "Test with visitors or peers; improve clarity, reliability and the handover.",
-      "make": "Test with visitors or peers; improve clarity, reliability and the handover.",
-      "evidence": "Checkpoint 3 design evidence and a version ready for enterprise planning.",
+      "title": "Animal Track Decoder · Rehearse and reset",
+      "learn": "A list keeps answers in order. Card 1 uses the first answer, at position 0.",
+      "make": "Run two independent turns. Check the reset and ask a visitor what was unclear.",
+      "evidence": "An improvement after an unprompted trial.",
       "codes": "DT5",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     },
     {
       "week": 33,
-      "title": "Find an offer people value",
-      "learn": "Research the audience and approved beneficiary; choose an ethical product, activity or donation route.",
-      "make": "Research the audience and approved beneficiary; choose an ethical product, activity or donation route.",
-      "evidence": "Market evidence, roles and a realistic enterprise plan.",
+      "title": "Animal Track Decoder · Week 1 · Test the clues",
+      "learn": "Using a number and a name helps visitors who cannot rely on colour.",
+      "make": "Label the buttons. Try the cards in order, then mix them up. Ask a visitor to point out the clue in a track.",
+      "evidence": "The correct animal stays the same when you move a card. The visitor can explain one distinguishing feature.",
       "codes": "ENT1 ENT4",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     },
     {
       "week": 34,
-      "title": "Cost it and choose a price",
-      "learn": "Calculate costs, price, revenue and net proceeds; compare a realistic low-sales case.",
-      "make": "Calculate costs, price, revenue and net proceeds; compare a realistic low-sales case.",
-      "evidence": "Checked spreadsheet, assumptions and justified pricing.",
+      "title": "Animal Track Decoder · Week 2 · Price a set",
+      "learn": "Printing one set costs 2 pretend tokens. A visitor offers 5. The reusable display costs 9 once.",
+      "make": "Lay out the tokens for one set. Find how many sets cover the display. Agree which animal project would benefit.",
+      "evidence": "Each set leaves 3 tokens towards the display. Three sets cover it. The fourth leaves 3 for the project.",
       "codes": "ENT2",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     },
     {
       "week": 35,
-      "title": "Prepare the launch",
-      "learn": "Create accessible promotion; pilot the offer, manage stock and rehearse roles and support.",
-      "make": "Create accessible promotion; pilot the offer, manage stock and rehearse roles and support.",
-      "evidence": "Tested promotion, production/stock record and adult payment arrangements.",
+      "title": "Animal Track Decoder · Week 3 · Run the stall",
+      "learn": "Every set you print costs tokens, even if nobody takes it.",
+      "make": "Model a batch of five sets. Swap quiz host and stock keeper halfway. Let everyone play free. Count sets taken and sets left.",
+      "evidence": "Taken plus left equals five. Your pot holds 5 tokens per set taken.",
       "codes": "ENT1 ENT3 ENT4",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     },
     {
       "week": 36,
-      "title": "Exhibit and account for the impact",
-      "learn": "Run the public event, reconcile costs and proceeds, use feedback and evaluate individual learning.",
-      "make": "Run the public event, reconcile costs and proceeds, use feedback and evaluate individual learning.",
-      "evidence": "Public outcome, reconciled record, beneficiary handover status and reflection.",
+      "title": "Animal Track Decoder · Week 4 · Check the batch",
+      "learn": "The batch cost is 10 tokens for printing plus 9 for the display.",
+      "make": "Subtract 19 from the pot. Compare your result with printing only when someone asks. Choose a method for next time.",
+      "evidence": "Your practice report shows the balance and how many unused sets each method leaves.",
       "codes": "ENT2 ENT3 ENT4 DT5",
-      "status": "planned"
+      "status": "Project plan",
+      "link": "../../kits/#8-show"
     }
   ],
   "goals": [
@@ -343,56 +374,56 @@
       "ICT1",
       "Digital workflow",
       "Versioned code/data/models, sources, exports and responsible sharing.",
-      "W2–5, 9–14",
+      "W4, 5, 6, 10, 11, 12, 13, 14, 15, 16",
       "An organised, usable portfolio with ownership and credits."
     ],
     [
       "ICT2",
       "Programming",
       "Python/MicroPython variables, types, selection, loops, lists/dictionaries, functions, parameters and returns.",
-      "W4–9, 13–14",
+      "W1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12",
       "Independent function change and tested program/controller."
     ],
     [
       "ICT3",
       "Algorithms and models",
       "Trace, decompose, compare searches/sorts, check assumptions and debug systematically.",
-      "W1, 4, 6, 8–9, 13–14",
+      "W1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16",
       "Algorithm comparison and a justified test/model correction."
     ],
     [
       "ICT4",
       "Systems and representation",
       "Binary, text/image data; CPU/RAM/storage; microcontroller versus a Linux single-board computer.",
-      "W5, 7, 11, 14",
+      "W1, 2, 3",
       "Data-size explanation and a correct system comparison."
     ],
     [
       "ICT5",
       "Networks and interfaces",
       "GPIO, sensors, networks, clients/servers, messages/JSON and offline/failure behaviour.",
-      "W7–9, 11, 13–14",
+      "W4, 5, 6, 7, 8, 9, 10, 11, 12",
       "Interface/system diagram and an interpreted record with honest status."
     ],
     [
       "ICT6",
       "Data and analysis",
       "Fields, types, keys, validation/verification, linked records, simple queries/lookups, formulas and charts.",
-      "W2, 12–14",
+      "W7, 8, 9, 13, 14, 15, 16",
       "Checked records, query/lookup and spreadsheet conclusion."
     ],
     [
       "ICT7",
       "Digital and 3D creation",
       "Accessible HTML/CSS, graphics, presentation, dimensioned CAD, fit and user testing.",
-      "W10, 12–14",
+      "W4, 5, 6, 10, 11, 12, 13, 14, 15, 16",
       "Usable digital content and a repairable, fit-checked enclosure model."
     ],
     [
       "ICT8",
       "Responsible and AI use",
       "Privacy, safe prompts, security, reporting, rights, bias, verification and human oversight.",
-      "W1–3, 8, 11–14",
+      "W13, 14, 15, 16",
       "Verified claim and an explained privacy, fairness or failure decision."
     ]
   ],
@@ -400,13 +431,13 @@
     [
       "DT1",
       "Investigate and specify",
-      "W15–17; W29",
+      "W17–19, 29",
       "Evidence of user needs, comparison with an existing solution and measurable targets."
     ],
     [
       "DT2",
       "Develop and communicate",
-      "W18–19; W30",
+      "W18–20, 30",
       "Three concepts, justified choice and dimensioned CAD/drawings."
     ],
     [
@@ -424,7 +455,7 @@
     [
       "DT5",
       "Test and evaluate",
-      "W17, 23–28; W30–32",
+      "W19, 23–28, 30–32",
       "Repeated target-based tests, user evidence, revisions and individual evaluation."
     ],
     [
@@ -487,83 +518,88 @@
       "Frame a useful problem",
       "Identify who needs help and write a testable requirement.",
       "Compare competing needs, constraints and a low-tech alternative.",
-      "W13, 15–18, 29; brief and user evidence."
+      "W13, 15–18, 29 · brief and user evidence."
     ],
     [
       "Work with AI critically",
       "Ask for an explanation or hint, give a clear goal and check the answer.",
       "Ask for test cases or critique, then verify the result independently.",
-      "W3, 12–14, 21–27; help log, corrected claim/code and own explanation."
+      "W3, 12–14, 21–27 · help log, corrected claim/code and own explanation."
     ],
     [
       "Judge information and data",
       "Check sources, label simulated data and separate missing from zero.",
       "Check provenance, units, bias, uncertainty and whether a conclusion follows.",
-      "W2–3, 9–10, 12–14; verified claim and checked data record."
+      "W2–3, 9–10, 12–14 · verified claim and checked data record."
     ],
     [
       "Debug and test evidence",
       "Explain the expected result, test a boundary and repair a fault.",
       "Use normal, boundary and failure tests; check old behaviour after changes.",
-      "W6–9, 13–14, 23–26; before/after test evidence."
+      "W6–9, 13–14, 23–26 · before/after test evidence."
     ],
     [
       "Design systems and automation",
       "Connect input, decision and output; keep the user in control.",
       "Explain components, data paths, feedback and an override/offline response.",
-      "W7–9, 11, 13, 21–26; system diagram and tested control."
+      "W7–9, 11, 13, 21–26 · system diagram and tested control."
     ],
     [
       "Model and make in 3D",
       "Use dimensions, holes and access to design a useful enclosure.",
       "Compare fit allowances, assembly, repair and material choices.",
-      "Y7 W12 / Y8 W10; W19–22, 30–31; CAD plus physical fit evidence."
+      "Y7 W12 / Y8 W10 · W19–22, 30–31 · CAD plus physical fit evidence."
     ],
     [
       "Design for people and accessibility",
       "Use understandable signals, readable labels and an accessible control.",
       "Observe a user, identify a barrier and justify an improvement.",
-      "W11–13, 16, 24, 29–32; user test and revised design."
+      "W11–13, 16, 24, 29–32 · user test and revised design."
     ],
     [
       "Protect people and information",
       "Know which data should not enter AI; use safe sharing and credit sources.",
       "Review privacy, security, rights, fairness and human responsibility.",
-      "W3–4, 11–14, 27, 35; scenario decision and responsible publication."
+      "W3–4, 11–14, 27, 35 · scenario decision and responsible publication."
     ],
     [
       "Collaborate and keep versions",
       "Save named versions, rotate technical jobs and explain a change.",
       "Compare versions, record decisions and make a reproducible handover.",
-      "All practical weeks; version record and individual technical contribution."
+      "All practical weeks · version record and individual technical contribution."
     ],
     [
       "Evaluate impact and communicate honestly",
       "Explain the useful result and what the prototype cannot prove.",
       "Use cost, user feedback, sustainability and test evidence to justify a pitch.",
-      "W25–28, 33–36; evidence-based pitch and enterprise evaluation."
+      "W25–28, 33–36 · evidence-based pitch and enterprise evaluation."
     ]
   ],
   "phases": [
     [
       1,
-      14,
-      "ICT before Christmas"
+      12,
+      "Autumn · four builds"
     ],
     [
-      15,
+      13,
+      16,
+      "December–January · vibe coding"
+    ],
+    [
+      17,
       28,
-      "Competition invention from Christmas to April"
+      "February–April · Tech for Change community project"
     ],
     [
       29,
       32,
-      "New exhibition project in May"
+      "May · exhibition"
     ],
     [
       33,
       36,
-      "Enterprise and fundraising in the final month"
+      "Final month · enterprise and fundraising"
     ]
   ],
   "tools": {
@@ -631,18 +667,11 @@
     ]
   ],
   "notes": [
-    "36 teaching weeks, two 40-minute periods per week; two additional 60-minute community sessions. Week numbers are teaching weeks and must be matched to local holidays.",
-    "The selected ICT toolkit is explicitly taught and checked before Christmas. January to April is the major D&T competition project. May starts a distinct exhibition brief; the final four teaching weeks focus on enterprise and fundraising.",
-    "Humans, Animals and Nature are represented across the class. Teams choose a bounded need from evidence; the whole autumn does not share a gardening theme.",
-    "Tinkercad Circuits supports Arduino text code in C++. Wokwi supports Pico with MicroPython. Pico is a microcontroller; it is not a simulation of a full Raspberry Pi running Linux. The Raspberry Pi Foundation online Python editor is a coding editor, not hardware simulation.",
-    "Begin simulations without assuming students own hardware. Before Christmas, CAD is a digital skill. During the D&T phases, schedule actual physical materials, making and testing; simulation alone does not demonstrate physical manufacture or real-world reliability.",
-    "Keep one main platform per year. Starter circuits and explained boilerplate reduce setup load; students must still make an independent change and explain it. Year 8 learns the differences between CPython, MicroPython machine.Pin and Raspberry Pi GPIO libraries before transferring code.",
-    "Learn defines new ideas from zero. Your turn contains building and testing. Quick reference uses coding-topic headings. Independent problems have meaningful constraints, rubric criteria and test evidence; Level up remains optional.",
-    "These are local selected outcomes informed by Cambridge, Pearson, England KS3 and IB design/ATL. They do not claim completion of several full programmes or use invented awarding-body objective codes. Detailed stage alignment needs the school’s licensed frameworks.",
-    "Use practical portfolio evidence and individual explanations. A prepared lesson is not evidence that a class has completed it. Competition placing and money raised are not assessment grades.",
-    "Confirm competition rules, deadline and equipment early in the spring project. If the event is later, complete a judged school demonstration by April and retain the entry package.",
-    "Year 9 direction for later agreement: applied AI and data, model evaluation/bias, automation and an independently managed impact project. AI literacy stays present in Years 7–8; specialist AI is a later progression, not a promise of a full Year 9 map here.",
-    "Each week has two 40-minute periods: coding first, then the separate shared Community Project. In the Smart Beehive hub, Week 7 introduces the engineering method and defines the problem; Week 8 is research; Week 9 is brainstorm. One new project stage opens each week. The teacher operates the project board, including Trello if used; pupils need no accounts.",
-    "Data handling previously planned for Week 9 is deferred to Weeks 12–14. Explicitly teach and check records, validation, lookups and spreadsheet analysis there using supplied game results. Do not assume the button game covers those skills."
+    "These 36 teaching weeks assume two 40-minute periods each week. Use the first to model one skill and the second to build and check it. Adjust for holidays.",
+    "Keep the established lesson numbers as resource labels. Start at the first unmastered skill. A kit on the site does not establish that it has been taught.",
+    "Start with a human design. Use approved AI to suggest an overlooked test. During the vibe coding block AI can create a screen. Ask every student to explain and adapt their own rule without AI.",
+    "Use a prototype made from card to check dimensions before printing a part. Observe actual making separately from circuit simulation.",
+    "Keep earlier ICT work as evidence where appropriate. Check any remaining gaps explicitly, including representation, networks, search and sort, linked records, and writing functions.",
+    "Classroom simulations use invented data. Ask permission before sharing. Leave real money to adults at a school-approved event."
   ]
 }

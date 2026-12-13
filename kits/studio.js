@@ -58,33 +58,42 @@ he:['תורכם','שותף בינה מלאכותית','הציגו את העבו�
 };
 function home(){
  return `<div class="intro">${head('Years 6 – 9  /  Design & computing','Project kits','Choose your year. Start with a problem, make something and see how it works for someone else.')}</div>
- <div class="years">${Object.entries(years).map(([y,v])=>`<a class="year y${y}" href="#${y}"><div class="artpad">${art(y)}</div><div class="yeartext"><p class="label">Year ${y}</p><h2>${esc(v[0])}</h2><p>${esc(v[1])}</p><strong>See all five kits</strong></div></a>`).join('')}</div>
+ <div class="years">${Object.entries(years).map(([y,v])=>`<a class="year y${y}" href="#${y}"><div class="artpad">${art(y)}</div><div class="yeartext"><p class="label">Year ${y}</p><h2>${esc(v[0])}</h2><p>${esc(v[1])}</p><strong>See all ${[7,8].includes(+y)?'seven':'five'} kits</strong></div></a>`).join('')}</div>
  <section class="band"><div><p class="label">December + January</p><h2>Vibe coding with a purpose</h2><p>Design the rule yourself. Ask AI to make a screen. Try to break it before you trust it.</p></div><div class="quick">${[6,7,8,9].map(y=>href(y+'-sprint',y+'  /  '+kits[y+'-sprint'].title)).join('')}</div></section>
- <div class="section-title"><h2>April science fair</h2>${href('plan','See the whole year')}</div>
+ <div class="section-title"><h2>Community projects &amp; April science fair</h2>${href('plan','See the whole year')}</div>
  <div class="grid2">${[6,7,8,9].map(y=>teaser(y+'-fair')).join('')}</div>`;
 }
 function teaser(key){
- const k=kits[key],s=phase[k.id];
+ const k=kits[key],s=k.slot;
  return `<a class="teaser y${k.year}" href="#${key}"><div class="label">Year ${k.year} &nbsp; / &nbsp; ${s[0]} &nbsp; / &nbsp; ${s[1]}</div><h2>${esc(k.title)}</h2><p>${esc(k.brief)}</p>${tags(k.skills)}</a>`;
 }
 function route(y){
  const yr=years[y];
- return `${yearNav(y)}<div class="routehead y${y}"><div>${head('Year '+y+'  /  Five project kits',yr[0],yr[1])}${['7','8'].includes(y)?`<div class="links">${link(['Weekly lessons','../year-'+y+'/'])}${link(['Detailed curriculum','../year-'+y+'/curriculum-map/'])}</div>`:''}</div>${art(y)}</div>
- <div class="grid2">${Object.keys(phase).map(i=>teaser(y+'-'+i)).join('')}<aside class="paper"><p class="label">By the end of Year ${y}</p><h2>${esc(yr[3])}</h2><p>${esc(yr[2])}</p>${href('rubric','See how to show your learning','link')}</aside></div>`;
+ return `${yearNav(y)}<div class="routehead y${y}"><div>${head('Year '+y+'  /  '+(['7','8'].includes(y)?'Seven':'Five')+' project kits',yr[0],yr[1])}${['7','8'].includes(y)?`<div class="links">${link(['Weekly lessons','../year-'+y+'/'])}${link(['Detailed curriculum','../year-'+y+'/curriculum-map/'])}</div>`:''}</div>${art(y)}</div>
+ <div class="grid2">${Object.keys(kits).filter(key=>kits[key].year===+y).map(teaser).join('')}<aside class="paper"><p class="label">By the end of Year ${y}</p><h2>${esc(yr[3])}</h2><p>${esc(yr[2])}</p>${href('rubric','See how to show your learning','link')}</aside></div>`;
+}
+function kitSetup(k){
+ const src=(k.wires?'':'pico-')+k.id+'.svg';
+ const alt=k.wires?k.title+' wiring guide':k.id==='sensors'?'Distance sensor on the left. White motion dome on the right.':'LCD above three buttons. A is red, B is yellow and C is green.';
+ const picture=`<a href="${src}" target="_blank" rel="noopener"><img class="circuit" src="${src}" alt="${esc(alt)}"></a>`;
+ const model=k.wires?`<small>Click the drawing to enlarge it. Match the pin labels.</small>${fold('Pin connections',k.wires.map(([a,b])=>pair(a,b)).join(''))}`:`<p>In Wokwi, replace the contents of each file below. Click a blank part of the circuit and press <b>F</b> to see all the parts.</p>${k.id==='sensors'?'<small>Use this wiring in Wokwi only.</small>':''}${fold('1 · diagram.json',copyBlock(k.diagram,true))}`;
+ const title=k.wires?'Arduino starter · Code / Text':'2 · main.py';
+ return `<div class="equipment"><div class="links">${link(['Open '+k.links[0][0],k.links[0][1]])}</div>${picture}${model}${fold(title,`<p>${esc(k.example[2])}</p>`+copyBlock(k.example[1],true))}${fold('Setup and controls','<ol>'+k.method.map(s=>`<li>${esc(s)}</li>`).join('')+'</ol>')}</div>`;
 }
 function build(k){
  const a=k.steps[step];
  return `<div class="progress" aria-label="Build steps">${k.steps.map((s,i)=>button('step'+i, (i+1)+' · '+s[0],i===step?'here':'')).join('')}</div>
  <div class="duo"><section class="paper"><p class="label">Learn</p><h2>${esc(a[0])}</h2><p>${esc(a[1])}</p>
+ ${k.wires||k.diagram?kitSetup(k):''}
  ${k.test?fold('Our fair test',k.test.map((x,i)=>pair(['Change','Keep the same','Measure'][i],x)).join('')):''}
  ${k.sample?fold('Examples to try',list(k.sample)):''}
- ${k.method?fold('Build instructions',`<ol>${k.method.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`):''}
+ ${k.method&&!k.wires&&!k.diagram?fold('Build instructions',`<ol>${k.method.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`):''}
  ${fold('Parts for one team',list(k.parts)+pair('If you need another way',k.fallback))}
- <div class="links">${k.links.map(link).join('')}</div></section>
+ <div class="links">${k.links.slice(k.wires||k.diagram?1:0).map(link).join('')}</div></section>
  <section class="task"><p class="label">Your turn &nbsp; / &nbsp; ${step+1} of ${k.steps.length}</p><h2>${esc(a[2])}</h2>${pair('Look for',a[3])}
  ${fold('Need a starting point?',`<p>${esc(k.support)}</p>`)}
  <div class="controls">${step?button('prev','Back','plain'):''}${step===k.steps.length-1?href(screen+'/show','Show your work','btn'):button('next','Next')}</div></section></div>
- ${k.variants?fold('Choose another problem',`<p>Keep the same test. Change who the design helps.</p>`+k.variants.map(([x,v])=>pair(x,v)).join('')):''}
+ ${k.variants?fold('Choose a community partner',`<p>Choose one idea or ask a local partner what they need. Agree what you will measure and what you will give them at the April science fair.</p>`+k.variants.map(([x,v])=>pair(x,v)).join(''),step===0?'open':''):''}
  ${k.id==='sprint'?`<aside class="note"><strong>Using Canva Code?</strong> Sketch your rule first. Open AI partner when you are ready for a screen. ${href('ai','How to get started')}</aside>`:''}
  ${k.id==='show'?`<aside class="note">Use practice tokens. Your teacher arranges any real donations or sales with the school. Keep free turns available.</aside>`:''}`;
 }
@@ -111,7 +120,7 @@ function translated(k,l){
  return `<section class="task translated"><p class="label">${t[11]} ${step+1} / ${k.steps.length}</p><h2>${esc(l[2][step])}</h2><div class="controls">${step?button('prev',t[4],'plain'):''}${step===k.steps.length-1?href(screen+'/show',t[2],'btn'):button('next',t[3])}</div><div class="links">${k.links.map(link).join('')}</div>${button('english',t[14],'plain')}</section>`;
 }
 function kit(key,path){
- let k=kits[key],p=phase[k.id],l=langs[language]?.[key],t=T[language];
+ let k=kits[key],p=k.slot,l=langs[language]?.[key],t=T[language];
  let tabs=[['',l?t[0]:'Build'],['ai',t[1]],['show',t[2]]];
  if(!l)tabs.push(['challenge','Extra challenge'],['notes','Notebook']);
  if(!tabs.some(x=>x[0]===path))path='';
@@ -141,9 +150,11 @@ function rubric(){
  <div class="note">Use Show your work in each kit for the exact task. ${href('home','Choose a project')}</div>`;
 }
 function plan(){
- return `${head('Design & computing  /  Years 6 – 9','The year at a glance','Five projects in 36 teaching weeks. The January prototype leads into the April investigation. May opens a new brief.')}
- <div class="tablewrap"><table><thead><tr><th>Suggested timing</th>${[6,7,8,9].map(y=>`<th>${href(y,'Year '+y)}</th>`).join('')}</tr></thead><tbody>${Object.entries(phase).map(([id,p])=>`<tr><th>${p[0]}<small>Weeks ${p[2]} · ${p[1]}</small></th>${[6,7,8,9].map(y=>`<td>${href(y+'-'+id,kits[y+'-'+id].title)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
- <p class="note">Weeks are planning blocks. Keep the existing Year 7 and 8 lesson numbers. Use the first two December sessions for the brief and prototype, the January sessions for tests and a handover to the fair team.</p>
+ return `${head('Design & computing  /  Years 6 – 9','The year at a glance','Years 7 and 8 build four autumn projects. Vibe coding starts in December. Community teams build from February through the April science fair.')}
+ <div class="tablewrap"><table><thead><tr><th>Suggested timing</th>${[6,7,8,9].map(y=>`<th>${href(y,'Year '+y)}</th>`).join('')}</tr></thead><tbody>${['code','make','sensors','quiz','sprint','fair','show'].map((id,i)=>`<tr><th>${kits['7-'+id].slot[0]}<small>Weeks ${kits['7-'+id].slot[2]}</small></th>${[6,7,8,9].map(y=>{
+ if([6,9].includes(y)&&i<4){if(i%2)return '';const key=y+'-'+(i===0?'code':'make');return `<td rowspan="2">${href(key,kits[key].title)}</td>`}
+ const key=y+'-'+id;return `<td>${href(key,kits[key].title)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">Weeks are planning blocks. Keep the existing Year 7 and 8 lesson numbers. Use December for a brief and prototype, then January for testing. Choose a school, greenhouse or beehive partner and bring them the April result.</p>
  <h2 class="gap">What changes each year?</h2>
  ${Object.entries(years).map(([y,v])=>fold('Year '+y+' · '+v[0],`<p>${esc(v[2])}</p>${list(coverage[y])}<div class="links">${href(y,'See kits','link')}${['7','8'].includes(y)?link(['Full weekly map','../year-'+y+'/curriculum-map/']):''}</div>`)).join('')}
  <h2 class="gap">Team skills</h2>${fold('From research to the exhibition',list(['Research · Check one claim against an observation or a named source.','Thinking · Find a case that could prove your rule wrong.','Collaboration · Swap builder and tester. Show the next person how to run your part.','Self-management · Keep a working copy before a change. Reopen it if the change fails.','Communication · Give a one-minute demonstration. Make the limit of your claim clear.']),'open')}
@@ -185,7 +196,7 @@ document.querySelector('.print').onclick=()=>window.print();
 render();
 
 function handout(key,locale='en'){
- const k=kits[key],l=langs[locale]?.[key],t=T[locale],p=phase[k.id];
+ const k=kits[key],l=langs[locale]?.[key],t=T[locale],p=k.slot;
  const entry=(h,s)=>`<h2>${esc(h)}</h2><p>${esc(s)}</p>`;
  return `<article class="handout ${k.steps.length===5?'long':''}" dir="${locale==='he'?'rtl':'ltr'}" lang="${locale}">
  <p class="label">Tech for Change &nbsp; / &nbsp; Year ${k.year} &nbsp; / &nbsp; ${p[1]}</p>
